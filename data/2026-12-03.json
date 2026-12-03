@@ -1,0 +1,1107 @@
+{
+ "start": "2026-12-03",
+ "end": "2026-12-09",
+ "comment": "Sources consultées: circulaires.club (pages magasin Maxi, IGA, Metro, Provigo, Super C; sélections partielles « aubaines de la semaine », dates vérifiées 3 au 9 déc. 2026) et circulairecanada.com (pages « semaine prochaine » Maxi, Metro, Super C, Provigo) pour la corroboration. La page IGA de circulairecanada.com est encore l'édition Îles-de-la-Madeleine (inutilisable): IGA presque entièrement en une seule source. maxi.ca répond 403 et circulaire-en-ligne.ca 403 (pas de prix réguliers officiels). Provigo: quelques prix (farine, tortillas, focaccia, Ferrero, eau PC) vus seulement sur circulairecanada.com. Adonis: aucune donnée (circulaire en images, aucune aubaine sur circulaires.club, recherche web sans résultat). Flipp et Reebee non consultés. Historique: 5 semaines.",
+ "items": [
+  {
+   "p": "Porc haché maigre",
+   "cat": "Protéines",
+   "rec": true,
+   "iga": {
+    "price": 1.97,
+    "unit": "$/lb",
+    "note": "prix membre Scène+, 4,34 $/kg; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Rôti d'épaule de porc",
+   "cat": "Protéines",
+   "rec": true,
+   "iga": {
+    "price": 1.97,
+    "unit": "$/lb",
+    "note": "rôti d'épaule de porc frais, prix membre Scène+, 4,34 $/kg; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Veau haché maigre",
+   "cat": "Protéines",
+   "rec": true,
+   "iga": {
+    "price": 4.87,
+    "unit": "$/lb",
+    "note": "10,74 $/kg; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Cuisses de poulet",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 1.95,
+    "unit": "$/lb",
+    "note": "cuisses de poulet frais, 4,30 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Dindon entier",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 1.75,
+    "unit": "$/lb",
+    "note": "jeune dindon Flamingo, 3,86 $/kg",
+    "best": true
+   },
+   "metro": {
+    "price": 2.49,
+    "unit": "$/lb",
+    "note": "Butterball ou Irrésistible, 5,49 $/kg"
+   }
+  },
+  {
+   "p": "Bœuf haché",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 10.52,
+    "unit": "$/kg",
+    "note": "mi-maigre, 4,77 $/lb",
+    "best": true
+   }
+  },
+  {
+   "p": "Jambonneau Cook's",
+   "cat": "Protéines",
+   "rec": true,
+   "maxi": {
+    "price": 2.48,
+    "unit": "$/lb",
+    "note": "5,47 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Côtelettes de porc",
+   "cat": "Protéines",
+   "maxi": {
+    "price": 2.98,
+    "unit": "$/lb",
+    "note": "6,57 $/kg",
+    "best": true
+   },
+   "provigo": {
+    "price": 2.98,
+    "unit": "$/lb",
+    "note": "combinaison de coupes avec os, 6,57 $/kg"
+   }
+  },
+  {
+   "p": "Poitrines de poulet désossées",
+   "cat": "Protéines",
+   "maxi": {
+    "price": 4.98,
+    "unit": "$/lb",
+    "note": "10,98 $/kg",
+    "best": true
+   },
+   "provigo": {
+    "price": 4.99,
+    "unit": "$/lb",
+    "note": "11,00 $/kg"
+   }
+  },
+  {
+   "p": "Rôti de bas de palette désossé",
+   "cat": "Protéines",
+   "metro": {
+    "price": 6.99,
+    "unit": "$/lb",
+    "note": "15,41 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Viande à fondue Selection 175-350 g",
+   "cat": "Protéines",
+   "metro": {
+    "price": 5.95,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Saucisses de porc fraîches",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 6.0,
+    "unit": "$/lb",
+    "note": "préparées en magasin, 13,23 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Osso buco de veau de lait",
+   "cat": "Protéines",
+   "superc": {
+    "price": 11.77,
+    "unit": "$/lb",
+    "note": "25,95 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Ailes de poulet La Cage 400-550 g",
+   "cat": "Protéines",
+   "superc": {
+    "price": 7.99,
+    "unit": "$",
+    "note": "jeudi et vendredi seulement (8,99 $ ensuite)",
+    "best": true
+   }
+  },
+  {
+   "p": "Bacon 375 g",
+   "cat": "Protéines",
+   "iga": {
+    "price": 3.88,
+    "unit": "$",
+    "note": "Mère Michel, prix membre Scène+; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Filet de saumon",
+   "cat": "Protéines",
+   "metro": {
+    "price": 8.99,
+    "unit": "$/lb",
+    "note": "coho, 19,82 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Crevettes 300-340 g",
+   "cat": "Protéines",
+   "metro": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "crevettes sauvages d'Argentine Irrésistible 330 g, prix membre (7,99 $ sinon)",
+    "best": true
+   }
+  },
+  {
+   "p": "Crevettes 400 g",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 10.0,
+    "unit": "$",
+    "note": "crevettes tigrées noires surgelées",
+    "best": true
+   }
+  },
+  {
+   "p": "Crevettes colossales PC 454 g",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 18.0,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Couronne de crevettes 737 g",
+   "cat": "Protéines",
+   "iga": {
+    "price": 15.99,
+    "unit": "$",
+    "note": "Compliments, cuites surgelées; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Coquilles du pêcheur 250 g",
+   "cat": "Protéines",
+   "iga": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "La Fisherie, surgelées; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Hors-d'œuvre de crevettes PC 340-454 g",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 10.0,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Patates douces",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "maxi": {
+    "price": 0.88,
+    "unit": "$/lb",
+    "note": "1,94 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Pommes 8 lb",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "iga": {
+    "price": 6.0,
+    "unit": "$",
+    "note": "Cortland, sac 8 lb (0,75 $/lb); une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Clémentines 4 lb",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "iga": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "sac 1,8 kg, prix membre Scène+; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Clémentines 5 lb",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "provigo": {
+    "price": 5.0,
+    "unit": "$",
+    "note": "boîte 5 lb",
+    "best": true
+   }
+  },
+  {
+   "p": "Poires",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "superc": {
+    "price": 1.44,
+    "unit": "$/lb",
+    "note": "Anjou, Bosc, rouges, asiatiques ou Roche, 3,17 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Pommes 4 lb",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 3.48,
+    "unit": "$",
+    "note": "Cortland, Empire ou McIntosh",
+    "best": true
+   }
+  },
+  {
+   "p": "Bananes plantains",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 0.88,
+    "unit": "$/lb",
+    "note": "1,94 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Tomates sur vigne",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 1.88,
+    "unit": "$/lb",
+    "note": "4,14 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Brocoli (couronne)",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 1.48,
+    "unit": "$",
+    "best": true
+   },
+   "metro": {
+    "price": 2.44,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Framboises 170 g",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 1.98,
+    "unit": "$",
+    "note": "limite de 6",
+    "best": true
+   },
+   "metro": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "prix membre (2,99 $ sinon)"
+   },
+   "provigo": {
+    "price": 2.0,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Framboises 340 g",
+   "cat": "Légumes et fruits",
+   "iga": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "prix membre Scène+; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Mûres 170 g",
+   "cat": "Légumes et fruits",
+   "metro": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "prix membre (2,99 $ sinon)",
+    "best": true
+   }
+  },
+  {
+   "p": "Bleuets 170 g",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 1.97,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Carottes 10 lb",
+   "cat": "Légumes et fruits",
+   "iga": {
+    "price": 4.0,
+    "unit": "$",
+    "note": "0,40 $/lb; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Carottes 3 lb",
+   "cat": "Légumes et fruits",
+   "provigo": {
+    "price": 1.5,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Oignons 10 lb",
+   "cat": "Légumes et fruits",
+   "iga": {
+    "price": 4.0,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Oignons 3 lb",
+   "cat": "Légumes et fruits",
+   "provigo": {
+    "price": 1.5,
+    "unit": "$",
+    "note": "oignons jaunes",
+    "best": true
+   }
+  },
+  {
+   "p": "Champignons 227 g",
+   "cat": "Légumes et fruits",
+   "metro": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "blancs entiers biologiques",
+    "best": true
+   }
+  },
+  {
+   "p": "Cœurs de romaine (3)",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 2.95,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Concombre anglais",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 1.25,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Oranges Navel 3 lb",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 2.88,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Citrons",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 0.69,
+    "unit": "$",
+    "note": "chacun; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Limes",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 0.69,
+    "unit": "$",
+    "note": "chacune; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Pomelo",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 2.38,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Pommes de terre surgelées",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "frites McCain 454-800 g",
+    "best": true
+   },
+   "metro": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "McCain 600-800 g"
+   }
+  },
+  {
+   "p": "Légumes surgelés 750 g",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "Irrésistible Selection 500-750 g; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Cocktail de légumes V8 6 × 156 ml",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâtes Primo 700-750 g",
+   "cat": "Épicerie sèche",
+   "rec": true,
+   "maxi": {
+    "price": 1.48,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Farine 10 kg",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 11.97,
+    "unit": "$",
+    "note": "Robin Hood ou Five Roses; une seule source",
+    "best": true
+   },
+   "provigo": {
+    "price": 12.0,
+    "unit": "$",
+    "note": "Robin Hood ou Five Roses; une seule source"
+   }
+  },
+  {
+   "p": "Huile végétale Unico 3 L",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 8.88,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Céréales Kellogg's",
+   "cat": "Épicerie sèche",
+   "metro": {
+    "price": 3.33,
+    "unit": "$",
+    "note": "Kellogg's ou General Mills, formats variés",
+    "best": true
+   }
+  },
+  {
+   "p": "Céréales General Mills format familial",
+   "cat": "Épicerie sèche",
+   "provigo": {
+    "price": 6.0,
+    "unit": "$",
+    "note": "prix membre; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Soupe Campbell's 284 ml",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 0.88,
+    "unit": "$",
+    "note": "prix membre Scène+; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Soupe Aylmer 284 ml",
+   "cat": "Épicerie sèche",
+   "provigo": {
+    "price": 0.67,
+    "unit": "$",
+    "note": "condensée",
+    "best": true
+   }
+  },
+  {
+   "p": "Soupe prête-à-servir Campbell's 510/515 ml",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1.48,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Soupe Habitant 796 ml",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1.48,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Sauces Classico 410/600 ml",
+   "cat": "Épicerie sèche",
+   "metro": {
+    "price": 2.97,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Sirop d'érable 540 ml",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "Beaurivage/Compliments, prix membre Scène+; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Bouillon à fondue Fondussimo 1 L",
+   "cat": "Épicerie sèche",
+   "metro": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "prix membre; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Sauce St-Hubert 398 ml",
+   "cat": "Épicerie sèche",
+   "superc": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Tortillas Casa Mendosa ou Gadoua",
+   "cat": "Épicerie sèche",
+   "provigo": {
+    "price": 3.75,
+    "unit": "$",
+    "note": "2 pour 7,50 $ (4,49 $ l'unité); une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Pain plat ou focaccia",
+   "cat": "Épicerie sèche",
+   "provigo": {
+    "price": 3.5,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Croissants 260-336 g",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 4.88,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Muffins (6)",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 4.88,
+    "unit": "$",
+    "best": true
+   },
+   "superc": {
+    "price": 4.44,
+    "unit": "$",
+    "note": "Irrésistible 600 g; une seule source"
+   }
+  },
+  {
+   "p": "Beurre 454 g",
+   "cat": "Autres",
+   "rec": true,
+   "metro": {
+    "price": 4.44,
+    "unit": "$",
+    "note": "Selection, prix membre (4,99 $ sinon)",
+    "best": true
+   }
+  },
+  {
+   "p": "Fromage P'tit Québec 400 g",
+   "cat": "Autres",
+   "rec": true,
+   "superc": {
+    "price": 4.97,
+    "unit": "$",
+    "note": "Black Diamond ou P'tit Québec 300-400 g",
+    "best": true
+   },
+   "iga": {
+    "price": 4.97,
+    "unit": "$",
+    "note": "400 g ou râpé 300-320 g; une seule source"
+   }
+  },
+  {
+   "p": "Fromage râpé ou en barre PC 250-400 g",
+   "cat": "Autres",
+   "maxi": {
+    "price": 5.88,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Mozzarellissima Saputo 500 g",
+   "cat": "Autres",
+   "maxi": {
+    "price": 5.88,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Fromage à la crème Philadelphia 227-250 g",
+   "cat": "Autres",
+   "metro": {
+    "price": 3.97,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Yogourt Iögo 16 × 100 g",
+   "cat": "Autres",
+   "iga": {
+    "price": 6.79,
+    "unit": "$",
+    "note": "crémeux duo, prix membre Scène+; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Margarine Becel 637-800 g",
+   "cat": "Autres",
+   "superc": {
+    "price": 5.77,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Craquelins Goldfish",
+   "cat": "Collations et desserts",
+   "rec": true,
+   "maxi": {
+    "price": 1.88,
+    "unit": "$",
+    "note": "156-227 g ou 6 × 28 g; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Biscuits Whippet 230-285 g",
+   "cat": "Collations et desserts",
+   "rec": true,
+   "superc": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "Dare; prix régulier inconnu; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Pattes d'ours Dare 168-210 g",
+   "cat": "Collations et desserts",
+   "superc": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Biscuits Leclerc 200-350 g",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Biscuits Christie 224-303 g",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Craquelins Premium Plus 402-481 g",
+   "cat": "Collations et desserts",
+   "superc": {
+    "price": 3.77,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Carrés Rice Krispies 154-198 g",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Pop Tarts 384 g",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Barres Nutri-Grain 295 g",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Barres de chocolat sans nom 100 g",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 1.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Chocolats Ferrero Rocher",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 7.98,
+    "unit": "$",
+    "note": "156/200 g",
+    "best": true
+   },
+   "iga": {
+    "price": 4.99,
+    "unit": "$",
+    "note": "12-16 un. ou Lindor 150 g, offre sur l'appli du 3 au 5 déc. seulement; une seule source"
+   },
+   "provigo": {
+    "price": 8.0,
+    "unit": "$",
+    "note": "boîte 16 un.; une seule source"
+   }
+  },
+  {
+   "p": "Chocolat Toblerone",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 4.99,
+    "unit": "$",
+    "note": "340 g, offre sur l'appli du 3 au 5 déc. seulement; une seule source",
+    "best": true
+   },
+   "maxi": {
+    "price": 7.98,
+    "unit": "$",
+    "note": "180-360 g; une seule source"
+   }
+  },
+  {
+   "p": "Crème glacée Häagen-Dazs",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 4.94,
+    "unit": "$",
+    "note": "414/450 ml; une seule source",
+    "best": true
+   },
+   "metro": {
+    "price": 4.94,
+    "unit": "$"
+   },
+   "provigo": {
+    "price": 4.94,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Yogourt glacé ou sorbet Iögo 946 ml",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 4.94,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Friandises glacées Häagen-Dazs ou Iögo",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 4.94,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   },
+   "metro": {
+    "price": 4.94,
+    "unit": "$",
+    "note": "Häagen-Dazs; une seule source"
+   }
+  },
+  {
+   "p": "Pizza",
+   "cat": "Autres",
+   "iga": {
+    "price": 3.47,
+    "unit": "$",
+    "note": "Ristorante/Casa Di Mama 269/410 g; une seule source",
+    "best": true
+   },
+   "superc": {
+    "price": 3.47,
+    "unit": "$",
+    "note": "Ristorante/Casa Di Mama 320-410 g"
+   }
+  },
+  {
+   "p": "Pizzas pochettes McCain 300 g",
+   "cat": "Autres",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Produits Flamingo surgelés 530-680 g",
+   "cat": "Autres",
+   "maxi": {
+    "price": 6.88,
+    "unit": "$",
+    "note": "languettes, pépites, burgers ou popcorn de poulet",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâtés et tourtières prêts-à-cuire",
+   "cat": "Autres",
+   "iga": {
+    "price": 6.99,
+    "unit": "$",
+    "note": "St-Hubert surgelés; une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Tourtière Michel Barrette 2,5 kg",
+   "cat": "Autres",
+   "metro": {
+    "price": 19.99,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâté Plaisirs Gastronomiques 540-585 g",
+   "cat": "Autres",
+   "metro": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "prix membre (6,99 $ sinon)",
+    "best": true
+   }
+  },
+  {
+   "p": "Boissons gazeuses",
+   "cat": "Autres",
+   "maxi": {
+    "price": 9.98,
+    "unit": "$",
+    "note": "Pepsi 24 × 355 ml, prix membre appli PC, jeudi et vendredi seulement (14 $ ensuite)",
+    "best": true
+   }
+  },
+  {
+   "p": "Eau pétillante San Pellegrino 6 × 330 ml",
+   "cat": "Autres",
+   "metro": {
+    "price": 4.44,
+    "unit": "$",
+    "note": "prix membre, jeudi au samedi seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Eau pétillante PC",
+   "cat": "Autres",
+   "provigo": {
+    "price": 5.75,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Boisson Silk 1,75/1,89 L",
+   "cat": "Autres",
+   "metro": {
+    "price": 3.33,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Jus d'orange réfrigéré",
+   "cat": "Autres",
+   "provigo": {
+    "price": 5.5,
+    "unit": "$",
+    "note": "PC 2,5 L, prix membre, jeudi et vendredi seulement (6,50 $ sinon)",
+    "best": true
+   },
+   "superc": {
+    "price": 5.55,
+    "unit": "$",
+    "note": "Oasis 2,5 L; une seule source"
+   }
+  },
+  {
+   "p": "Jus Allen's 8 × 200 ml",
+   "cat": "Autres",
+   "maxi": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Cocktail Clamato 1,89 L",
+   "cat": "Autres",
+   "superc": {
+    "price": 2.49,
+    "unit": "$",
+    "note": "une seule source",
+    "best": true
+   }
+  },
+  {
+   "p": "Capsules Tassimo 8-16 un.",
+   "cat": "Autres",
+   "superc": {
+    "price": 5.96,
+    "unit": "$",
+    "best": true
+   }
+  }
+ ]
+}
