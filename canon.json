@@ -1,0 +1,156 @@
+{
+  "_aide": "Catalogue: regroupe un même aliment malgré les marques et les formats. 'brands' = mots retirés du nom avant de comparer. 'aliases' = id -> noms nettoyés exacts (sans accents, minuscules, marques et formats retirés) à fusionner dans le même aliment. Tout le reste est regroupé automatiquement par nom nettoyé. Pour séparer ou fusionner deux aliments, modifier 'aliases' puis relancer build_page.py.",
+  "brands": [
+    "minute maid",
+    "maxwell house",
+    "tassimo",
+    "clamato",
+    "selection",
+    "pc",
+    "san pellegrino",
+    "allen's",
+    "oasis",
+    "simply",
+    "heinz",
+    "saputo",
+    "mccain",
+    "michelina's",
+    "flamingo",
+    "plaisirs gastronomiques",
+    "michel barrette",
+    "nestle",
+    "miss vickie's",
+    "cheetos",
+    "nutri-grain",
+    "christie",
+    "dare",
+    "leclerc",
+    "whippet",
+    "rice krispies",
+    "toblerone",
+    "ferrero rocher",
+    "goldfish",
+    "premium plus",
+    "doritos",
+    "lay's",
+    "breyers",
+    "haagen-dazs",
+    "parlour",
+    "iogo",
+    "vachon",
+    "wonderful",
+    "st-donat",
+    "compliments",
+    "activia",
+    "oikos",
+    "la cage",
+    "mere michel",
+    "cook's",
+    "tomasso",
+    "fontaine sante",
+    "dalisa",
+    "la fernandiere",
+    "lafleur",
+    "hygrade",
+    "coho nanuk",
+    "campbell's",
+    "fondussimo",
+    "kicking horse",
+    "lavazza",
+    "van houtte",
+    "tenderflake",
+    "general mills",
+    "kellogg's",
+    "post",
+    "borna",
+    "ficello",
+    "p'tit quebec",
+    "philadelphia",
+    "quaker",
+    "unico",
+    "kraft",
+    "carnation",
+    "kd",
+    "becel",
+    "mag",
+    "samyang",
+    "barilla",
+    "catelli",
+    "primo",
+    "cordon bleu",
+    "esta",
+    "st-hubert",
+    "vh",
+    "rao's",
+    "classico",
+    "aylmer",
+    "habitant",
+    "casa mendosa",
+    "gadoua",
+    "liberte",
+    "attitude fraiche",
+    "v8",
+    "boursin",
+    "wonderful",
+    "pop tarts"
+  ],
+  "aliases": {
+    "ailes-de-poulet": [
+      "ailes de poulet",
+      "ailes de poulet fraiches"
+    ],
+    "cuisses-de-poulet": [
+      "cuisses de poulet",
+      "cuisses de poulet avec dos"
+    ],
+    "oignons": [
+      "oignons jaunes",
+      "oignons"
+    ],
+    "tomates-en-conserve": [
+      "tomates en des",
+      "tomates"
+    ],
+    "sauce-pour-pates": [
+      "sauce pour pates",
+      "sauces"
+    ],
+    "oranges": [
+      "oranges navel",
+      "oranges"
+    ],
+    "citrons": [
+      "citrons"
+    ],
+    "patates-douces": [
+      "patates douces"
+    ],
+    "poires": [
+      "poires"
+    ],
+    "pommes-de-terre": [
+      "pommes de terre"
+    ],
+    "pommes-de-terre-surgelees": [
+      "pommes de terre surgelees"
+    ],
+    "saumon-fume": [
+      "saumon fume"
+    ],
+    "legumes-surgeles": [
+      "legumes surgeles"
+    ],
+    "mini-concombres": [
+      "mini-concombres"
+    ],
+    "fromage-rape": [
+      "fromage rape"
+    ],
+    "yogourt-grec": [
+      "yogourt grec"
+    ],
+    "bouillon-a-fondue": [
+      "bouillon a fondue"
+    ]
+  }
+}

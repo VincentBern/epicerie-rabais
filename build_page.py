@@ -17,6 +17,8 @@ L'historique d'un aliment relie les semaines par le nom du produit (p), ou par "
 import glob
 import json
 import os
+import re
+import unicodedata
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -123,7 +125,7 @@ function fmtD(iso){ var p = iso.split("-"); return (+p[2]) + " " + MONTHS[+p[1]-
 function fmtRange(a,b){ var x=a.split("-"), y=b.split("-");
   return (x[1]===y[1]) ? (+x[2]) + " au " + (+y[2]) + " " + MONTHS[+y[1]-1] : fmtD(a) + " au " + fmtD(b); }
 function money(n){ return n.toFixed(2).replace(".", ","); }
-function norm(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); }
+function norm(s){ return s.replace(/œ/g,"oe").replace(/Œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); }
 function slug(s){ return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function keyOf(it){ return it.id || slug(it.p); }
 
@@ -151,7 +153,7 @@ function s(tag, attrs){
 
 /* Marqueur: forme + couleur propres à chaque épicerie (jamais la couleur seule) */
 function shape(store, cx, cy, r){
-  var idx = STORES.indexOf(store), sh = SHAPES[idx % SHAPES.length], fill = "fill:var(--c-" + store.id + ");stroke:var(--bg);stroke-width:2";
+  var idx = STORES.indexOf(store), sh = idx < 0 ? [0,0] : SHAPES[idx % SHAPES.length], fill = "fill:var(--c-" + store.id + ");stroke:var(--bg);stroke-width:2";
   if (sh[0] === 0) return s("circle", {cx:cx, cy:cy, r:r, style:fill});
   var pts = [], n = sh[0], rot = sh[1] * Math.PI / 180, rr = sh[0] === 4 && sh[1] === 45 ? r * 1.05 : r * 1.2;
   for (var i = 0; i < n; i++){ var a = rot + i * 2 * Math.PI / n; pts.push((cx + rr*Math.cos(a)).toFixed(1) + "," + (cy + rr*Math.sin(a)).toFixed(1)); }
@@ -216,7 +218,8 @@ function cols(){ return STORES.filter(function(st){ return sel.indexOf(st.id) >=
 
 /* index: semaine -> clé de produit -> produit */
 var IDX = {};
-WEEKS.forEach(function(w){ var m = {}; w.items.forEach(function(it){ m[keyOf(it)] = it; }); IDX[w.start] = m; });
+WEEKS.forEach(function(w){ var m = {}; w.items.forEach(function(it){ (m[keyOf(it)] = m[keyOf(it)] || []).push(it); }); IDX[w.start] = m; });
+var ALL = {id:"all", name:"Meilleur prix"};   // courbe globale: toutes épiceries confondues
 
 function initWeek(){
   var hsh = location.hash.replace("#", "");
@@ -318,21 +321,34 @@ $("#sheetClose").addEventListener("click", function(){ dlg.close(); });
 dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", function(){ document.documentElement.classList.remove("lock"); });
 
+function unitLabel(pk){ return pk === "g" ? "$/100 g" : pk === "ml" ? "$/100 ml" : "$/unité"; }
+function mu(n){ return n.toFixed(n < 1 ? 3 : 2).replace(".", ","); }
+
+/* Historique global: même aliment (id canonique) malgré marques et formats, prix ramené au 100 g / 100 ml / unité,
+   meilleur prix de la semaine toutes épiceries confondues + une courbe par épicerie choisie. */
 function history_(it, cs){
-  // semaines chronologiques, tronquées de la première à la dernière semaine avec un prix
-  var k = keyOf(it), chron = WEEKS.slice().reverse(), unit = null;
-  cs.forEach(function(c){ if (!unit && has(it[c.id])) unit = it[c.id].unit || "$"; });
+  var k = keyOf(it), chron = WEEKS.slice().reverse(), pk = null, names = {};
+  cs.concat(STORES.filter(function(st){ return cs.indexOf(st) < 0; })).forEach(function(st){
+    var o = it[st.id]; if (!pk && has(o) && o.pu != null) pk = o.pk;
+  });
+  WEEKS.forEach(function(w){ (IDX[w.start][k] || []).forEach(function(p){ names[p.p] = 1; }); });
+  if (!pk) return {pk:null, rows:[], names:Object.keys(names)};
   var rows = chron.map(function(w){
-    var p = IDX[w.start][k], r = {week:w, offers:{}, vals:{}};
-    cs.forEach(function(c){
-      var o = p && p[c.id];
-      if (has(o)){ r.offers[c.id] = o; var v = toUnit(o, unit); if (v != null) r.vals[c.id] = v; }
+    var r = {week:w, vals:{}, all:null, approx:false};
+    (IDX[w.start][k] || []).forEach(function(p){
+      STORES.forEach(function(st){
+        var o = p[st.id];
+        if (!has(o) || o.pu == null || o.pk !== pk) return;
+        if (r.vals[st.id] == null || o.pu < r.vals[st.id]) r.vals[st.id] = o.pu;
+        if (o.ax) r.approx = true;
+      });
     });
+    STORES.forEach(function(st){ var v = r.vals[st.id]; if (v != null && (r.all == null || v < r.all)) r.all = v; });
     return r;
   });
   var first = -1, last = -1;
-  rows.forEach(function(r, i){ if (Object.keys(r.vals).length){ if (first < 0) first = i; last = i; } });
-  return {unit:unit, rows: first < 0 ? [] : rows.slice(first, last + 1)};
+  rows.forEach(function(r, i){ if (r.all != null){ if (first < 0) first = i; last = i; } });
+  return {pk:pk, rows: first < 0 ? [] : rows.slice(first, last + 1), names:Object.keys(names)};
 }
 function openSheet(it){
   var cs = cols(), wk = WEEKS[wi], H = history_(it, cs);
@@ -346,47 +362,51 @@ function openSheet(it){
     sheetBody.append(h("div", {"class":"row"},
       h("div", {"class":"nm"}, icon(c, 14), h("div", null, c.name, has(o) && o.note ? h("span", {"class":"note"}, o.note) : null)),
       has(o) ? h("div", {"class":"v"}, money(o.price) + " $", o.unit && o.unit !== "$" ? h("small", null, " " + o.unit.replace("$", "")) : null,
-        o.regular != null ? h("small", null, h("br"), "rég. " + money(o.regular) + " $") : null)
+        o.regular != null ? h("small", null, h("br"), "rég. " + money(o.regular) + " $") : null,
+        o.pu != null ? h("small", null, h("br"), (o.ax ? "≈ " : "") + mu(o.pu) + " " + unitLabel(o.pk)) : null)
       : h("div", {"class":"v", style:"font-weight:400;color:var(--muted)"}, "—")));
   });
 
   sheetBody.append(h("h2", null, "Historique du prix"));
-  var rows = H.rows, withData = rows.length;
-  if (withData < 2){
-    sheetBody.append(h("p", {"class":"hint"}, "Première semaine enregistrée pour cet aliment : la courbe se dessinera dès la semaine prochaine."));
+  var rows = H.rows;
+  if (!H.pk){
+    sheetBody.append(h("p", {"class":"hint"}, "Format de l'emballage inconnu : impossible de ramener le prix au 100 g, donc pas d'historique comparable pour cet aliment."));
+  } else if (rows.length < 2){
+    sheetBody.append(h("p", {"class":"hint"}, "Une seule semaine de prix pour cet aliment (tous formats, toutes épiceries). Il n'était pas en rabais avant, ou son format n'était pas connu."));
   } else {
-    var series = cs.map(function(c){
-      var vals = rows.map(function(r){ return r.vals[c.id] != null ? r.vals[c.id] : null; });
-      return {store:c, vals:vals};
-    }).filter(function(x){ return x.vals.some(function(v){ return v != null; }); });
-    sheetBody.append(h("p", {"class":"hint"}, "Prix en " + (H.unit === "$" ? "$" : H.unit) + ", " + rows.length + " semaines."));
-    sheetBody.append(chart(series, rows, H.unit));
-    sheetBody.append(stats(it, series, H.unit));
+    var series = [{store:ALL, vals:rows.map(function(r){ return r.all; }), all:true}].concat(cs.map(function(c){
+      return {store:c, vals:rows.map(function(r){ return r.vals[c.id] != null ? r.vals[c.id] : null; })};
+    }).filter(function(x){ return x.vals.some(function(v){ return v != null; }); }));
+    var approx = rows.some(function(r){ return r.approx; });
+    sheetBody.append(h("p", {"class":"hint"}, "Meilleur prix toutes épiceries confondues, marques et formats regroupés, en " + unitLabel(H.pk) + " · " + rows.length + " semaines." + (approx ? " Certains formats sont des fourchettes: prix approximatif." : "")));
+    sheetBody.append(chart(series, rows, H.pk));
+    sheetBody.append(stats(series, rows, wk));
     sheetBody.append(weekTable(rows, series));
   }
+  if (H.names.length > 1) sheetBody.append(h("details", null, h("summary", null, "Produits regroupés (" + H.names.length + ")"), h("p", {"class":"hint"}, H.names.join(" · "))));
   document.documentElement.classList.add("lock");
   dlg.showModal();
   sheetBody.scrollTop = 0;
 }
-function stats(it, series, unit){
-  var tb = h("tbody");
+function stats(series, rows, wk){
+  var tb = h("tbody"), cur_i = -1;
+  rows.forEach(function(r, i){ if (r.week.start === wk.start) cur_i = i; });
   series.forEach(function(sr){
-    var v = sr.vals.filter(function(x){ return x != null; }), cur = toUnit(it[sr.store.id] || {price:null}, unit);
-    if (!has(it[sr.store.id])) cur = null;
+    var v = sr.vals.filter(function(x){ return x != null; }), cur = cur_i >= 0 ? sr.vals[cur_i] : null;
     var min = Math.min.apply(null, v), avg = v.reduce(function(a, b){ return a + b; }, 0) / v.length;
-    var low = cur != null && v.length >= 2 && cur <= min + 0.005;
+    var low = cur != null && v.length >= 2 && cur <= min + 0.00005;
     tb.append(h("tr", null,
       h("td", null, h("span", {"class":"nm", style:"display:inline-flex;align-items:center;gap:6px"}, icon(sr.store, 12), sr.store.name)),
-      h("td", null, cur != null ? money(cur) : "—", low ? h("span", {"class":"badge"}, "au plus bas") : null),
-      h("td", null, money(min)), h("td", null, money(avg)), h("td", null, String(v.length))));
+      h("td", null, cur != null ? mu(cur) : "—", low ? h("span", {"class":"badge"}, "au plus bas") : null),
+      h("td", null, mu(min)), h("td", null, mu(avg)), h("td", null, String(v.length))));
   });
-  return h("table", {"class":"mini"}, h("thead", null, h("tr", null, h("th", null, "Épicerie"), h("th", null, "Actuel"), h("th", null, "Plus bas"), h("th", null, "Moyenne"), h("th", null, "Sem."))), tb);
+  return h("table", {"class":"mini"}, h("thead", null, h("tr", null, h("th", null, "Épicerie"), h("th", null, "Cette sem."), h("th", null, "Plus bas"), h("th", null, "Moyenne"), h("th", null, "Sem."))), tb);
 }
 function weekTable(rows, series){
   var tb = h("tbody");
   rows.slice().reverse().forEach(function(r){
     tb.append(h("tr", null, h("td", null, fmtD(r.week.start)),
-      series.map(function(sr){ var v = r.vals[sr.store.id]; return h("td", null, v != null ? money(v) : "—"); })));
+      series.map(function(sr){ var j = rows.indexOf(r), v = sr.vals[j]; return h("td", null, v != null ? mu(v) : "—"); })));
   });
   return h("details", null, h("summary", null, "Voir les prix semaine par semaine"),
     h("table", {"class":"mini"}, h("thead", null, h("tr", null, h("th", null, "Semaine du"),
@@ -415,7 +435,7 @@ function chart(series, rows, unit){
       if (v == null){ pen = false; return; }
       d += (pen ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1) + " "; pen = true;
     });
-    svg.append(s("path", {d:d, fill:"none", style:"stroke:var(--c-" + sr.store.id + ")", "stroke-width":"2", "stroke-linejoin":"round", "stroke-linecap":"round"}));
+    svg.append(s("path", {d:d, fill:"none", style:"stroke:var(--c-" + sr.store.id + ")", "stroke-width":sr.all ? "3" : "2", "stroke-linejoin":"round", "stroke-linecap":"round"}));
   });
   series.forEach(function(sr){ sr.vals.forEach(function(v, j){ if (v != null) svg.append(shape(sr.store, X(j), Y(v), 4)); }); });
 
@@ -426,7 +446,7 @@ function chart(series, rows, unit){
     readout.append(h("b", null, "Semaine du " + fmtD(rows[j].week.start)));
     series.forEach(function(sr){
       var v = sr.vals[j];
-      readout.append(h("span", null, icon(sr.store, 11), sr.store.name + " " + (v != null ? money(v) : "—")));
+      readout.append(h("span", null, icon(sr.store, 11), sr.store.name + " " + (v != null ? mu(v) : "—")));
     });
   }
   var hit = s("rect", {x:L - 10, y:0, width:W - L + 10, height:Hh, fill:"transparent"});
@@ -504,9 +524,118 @@ REDIRECT = """<!DOCTYPE html>
 """
 
 
+# ---------------------------------------------------------------------------
+# Catalogue canonique: même aliment malgré les marques et les formats, prix normalisé
+# ---------------------------------------------------------------------------
+with open(os.path.join(ROOT, "canon.json"), encoding="utf-8") as _fh:
+    CANON = json.load(_fh)
+_ALIAS = {name: cid for cid, names in CANON["aliases"].items() for name in names}
+_BRANDS = sorted(CANON["brands"], key=len, reverse=True)
+_NUM = r"(\d+(?:[.,]\d+)?)"
+_UNIT = r"(kg|lb|ml|g|l)"
+_TO_BASE = {"g": ("g", 1.0), "kg": ("g", 1000.0), "lb": ("g", 453.592), "ml": ("ml", 1.0), "l": ("ml", 1000.0)}
+
+
+def plain(s):
+    s = s.replace("œ", "oe").replace("Œ", "oe").replace("’", "'")
+    s = unicodedata.normalize("NFD", s)
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def _f(x):
+    return float(x.replace(",", "."))
+
+
+def parse_size(text):
+    """Format d'un emballage -> (quantité, genre, approx) ou None.
+    genre: 'g' (grammes), 'ml' (millilitres) ou 'ea' (unités). approx=True si fourchette (milieu)."""
+    t = plain(text or "")
+    m = re.search(r"(\d+)(?:-(\d+))?\s*[x×]\s*" + _NUM + r"\s*" + _UNIT + r"\b", t)
+    if m:
+        n = (int(m.group(1)) + int(m.group(2))) / 2 if m.group(2) else int(m.group(1))
+        kind, mult = _TO_BASE[m.group(4)]
+        return (n * _f(m.group(3)) * mult, kind, bool(m.group(2)))
+    m = re.search(_NUM + r"\s*" + _UNIT + r"?\s*[-/]\s*" + _NUM + r"\s*" + _UNIT + r"\b", t)
+    if m:
+        ub = m.group(4); ua = m.group(2) or ub
+        if _TO_BASE[ua][0] == _TO_BASE[ub][0]:
+            a = _f(m.group(1)) * _TO_BASE[ua][1]; b = _f(m.group(3)) * _TO_BASE[ub][1]
+            return ((a + b) / 2, _TO_BASE[ub][0], True)
+    m = re.search(_NUM + r"\s*" + _UNIT + r"\b", t)
+    if m:
+        kind, mult = _TO_BASE[m.group(2)]
+        return (_f(m.group(1)) * mult, kind, False)
+    m = re.search(r"\((?:sac de )?(\d+)\)", t) or re.search(r"\b(\d+)\s*un\b", t)
+    if m:
+        return (float(m.group(1)), "ea", False)
+    return None
+
+
+def clean_name(p):
+    t = plain(p)
+    t = re.sub(r"\([^)]*\)", " ", t)
+    t = re.sub(r"\d+(?:-\d+)?\s*[x×]\s*" + _NUM + r"\s*" + _UNIT + r"\b", " ", t)
+    t = re.sub(_NUM + r"\s*" + _UNIT + r"?\s*[-/]\s*" + _NUM + r"\s*" + _UNIT + r"\b", " ", t)
+    t = re.sub(_NUM + r"\s*" + _UNIT + r"\b", " ", t)
+    t = re.sub(r"\b\d+(?:-\d+)?\s*un\.?", " ", t)
+    for b in _BRANDS:
+        t = re.sub(r"(?<![\w'])" + re.escape(b) + r"(?![\w'])", " ", t)
+    t = t.replace("sans nom", " ")
+    t = re.sub(r"\s+", " ", re.sub(r"[,;]", " ", t)).strip(" -/")
+    t = re.sub(r"\s+(de|du|a|ou|et|en)$", "", t)
+    return t
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", plain(s)).strip("-")
+
+
+def canon_id(p):
+    c = clean_name(p)
+    return _ALIAS.get(c) or slug(c) or slug(p)
+
+
+def unit_price(o, pname):
+    """Prix normalisé d'une offre: (valeur, genre, approx). 'g': $/100 g, 'ml': $/100 ml, 'ea': $/unité."""
+    price = o.get("price")
+    if price is None:
+        return None
+    u = o.get("unit", "$")
+    if u == "$/lb":
+        return (price / 4.53592, "g", False)
+    if u == "$/kg":
+        return (price / 10.0, "g", False)
+    if u != "$":
+        return None
+    sz = parse_size(o.get("size") or pname)
+    if not sz or sz[0] <= 0:
+        return None
+    qty, kind, approx = sz
+    return (price / qty * (100.0 if kind in ("g", "ml") else 1.0), kind, approx)
+
+
+def enrich(week, known):
+    """Ajoute id canonique et prix normalisé (pu/pk) à chaque offre; ne modifie pas les fichiers data/."""
+    for it in week["items"]:
+        if not it.get("id"):
+            it["id"] = canon_id(it["p"])
+        for k in known:
+            o = it.get(k)
+            if isinstance(o, dict):
+                up = unit_price(o, it["p"])
+                if up:
+                    o["pu"] = round(up[0], 4)
+                    o["pk"] = up[1]
+                    if up[2]:
+                        o["ax"] = 1
+
+
+
 def store_css():
     light = "".join(f"--c-{s['id']}:{s['light']};" for s in STORES)
     dark = "".join(f"--c-{s['id']}:{s['dark']};" for s in STORES)
+    light += "--c-all:#1d1d1f;"
+    dark += "--c-all:#f5f5f7;"
     return f":root{{{light}}}@media(prefers-color-scheme:dark){{:root{{{dark}}}}}"
 
 
@@ -520,13 +649,35 @@ def load_weeks():
             for k in it:
                 if k not in known and k not in META_KEYS:
                     print(f"Avertissement: clé inconnue '{k}' ({it.get('p')}) dans {os.path.basename(f)}")
+        enrich(w, known)
         weeks.append(w)
     weeks.sort(key=lambda w: w["start"], reverse=True)
     return weeks
 
 
+def report_ids(weeks):
+    """Contrôle: regroupements par id et offres sans prix normalisé (python3 build_page.py --ids)."""
+    names, miss = {}, {}
+    for w in weeks:
+        for it in w["items"]:
+            names.setdefault(it["id"], set()).add(it["p"])
+            for s in STORES:
+                o = it.get(s["id"])
+                if isinstance(o, dict) and "pu" not in o:
+                    miss[it["p"]] = miss.get(it["p"], 0) + 1
+    print("== id regroupant plusieurs noms ==")
+    for k, v in sorted(names.items()):
+        if len(v) > 1:
+            print(f"{k}: {' | '.join(sorted(v))}")
+    print("== offres sans prix normalisé (format inconnu) ==")
+    for p, n in sorted(miss.items(), key=lambda x: -x[1]):
+        print(f"{n} × {p}")
+
+
 def main():
     weeks = load_weeks()
+    if "--ids" in __import__("sys").argv:
+        report_ids(weeks)
     if not weeks:
         raise SystemExit("Aucune donnée dans data/")
     data = {"stores": [{"id": s["id"], "name": s["name"]} for s in STORES], "weeks": weeks}
