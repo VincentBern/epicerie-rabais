@@ -1,0 +1,1057 @@
+{
+ "start": "2026-12-10",
+ "end": "2026-12-16",
+ "comment": "Sources consultées: circulaires.club (pages magasin Maxi, IGA, Metro, Provigo, Super C, Adonis; sélections partielles « aubaines de la semaine », dates vérifiées 10 au 16 déc. 2026) et circulairecanada.com (pages « semaine prochaine » Maxi, IGA, Metro, Super C, Provigo, toutes du 10 au 16 déc.) pour la corroboration. La page IGA de circulairecanada.com est l'édition Nouveau-Brunswick: ses prix concordent avec ceux de circulaires.club, mais ce n'est pas la circulaire de Québec, d'où les « ? » sur IGA. maxi.ca répond 403, circulaire-en-ligne.ca 403, flyers.iga.net 406, kimbino.ca bloqué par le réseau: pas de prix réguliers officiels. Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club; quelques prix vus seulement sur circulairecanada.com. Adonis: circulaire en images (11 pages + cahier traiteur), aucune aubaine en texte. Flipp et Reebee non consultés. Historique: 6 semaines.",
+ "items": [
+  {
+   "p": "Pilons de poulet",
+   "cat": "Protéines",
+   "rec": true,
+   "maxi": {
+    "price": 2.44,
+    "unit": "$/lb",
+    "note": "frais, 5,39 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Poitrines de poulet désossées",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 4.86,
+    "unit": "$/lb",
+    "note": "poulet frais désossé, 10,71 $/kg (halal 5,86 $/lb)",
+    "best": true
+   },
+   "iga": {
+    "price": 5.99,
+    "unit": "$/lb",
+    "note": "Exceldor fraîches, 13,21 $/kg; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement"
+   }
+  },
+  {
+   "p": "Œufs (12)",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 2.95,
+    "unit": "$",
+    "note": "Selection blancs gros",
+    "best": true
+   },
+   "maxi": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "blancs sans nom, limite de 4"
+   }
+  },
+  {
+   "p": "Jambon fumé désossé Selection 1,4 kg",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 12.99,
+    "unit": "$",
+    "note": "9,28 $/kg; produit d'ici",
+    "best": true
+   }
+  },
+  {
+   "p": "Crevettes blanches Irrésistible 1,35 kg",
+   "cat": "Protéines",
+   "rec": true,
+   "superc": {
+    "price": 22.99,
+    "unit": "$",
+    "note": "17,03 $/kg; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Saucisses cocktail Hygrade 225 g",
+   "cat": "Protéines",
+   "rec": true,
+   "maxi": {
+    "price": 1,
+    "unit": "$",
+    "note": "prix membre, appli seulement, samedi 12 et dimanche 13 déc., limite de 6",
+    "best": true
+   }
+  },
+  {
+   "p": "Jambonneau Cook's",
+   "cat": "Protéines",
+   "rec": true,
+   "provigo": {
+    "price": 2.44,
+    "unit": "$/lb",
+    "note": "5,38 $/kg; Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Bœuf haché",
+   "cat": "Protéines",
+   "maxi": {
+    "price": 10.96,
+    "unit": "$/kg",
+    "note": "maigre, 4,97 $/lb, limite de 2",
+    "best": true
+   }
+  },
+  {
+   "p": "Porc haché extra-maigre",
+   "cat": "Protéines",
+   "metro": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "note": "6,59 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Dindon entier",
+   "cat": "Protéines",
+   "metro": {
+    "price": 2.49,
+    "unit": "$/lb",
+    "note": "Butterball ou Irrésistible, 5,49 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Filet de saumon",
+   "cat": "Protéines",
+   "superc": {
+    "price": 9.85,
+    "unit": "$/lb",
+    "note": "Atlantique ou Coho frais, 21,72 $/kg",
+    "best": true
+   },
+   "provigo": {
+    "price": 9.99,
+    "unit": "$/lb",
+    "note": "Coho, 22,02 $/kg; Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club"
+   }
+  },
+  {
+   "p": "Rôti de contre-filet",
+   "cat": "Protéines",
+   "superc": {
+    "price": 8.75,
+    "unit": "$/lb",
+    "note": "rôti ou steaks, 19,29 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Rôti ou bifteck d'intérieur de ronde",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 6.99,
+    "unit": "$/lb",
+    "note": "15,41 $/kg; Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Rôti de haut de surlonge",
+   "cat": "Protéines",
+   "iga": {
+    "price": 9.88,
+    "unit": "$/lb",
+    "note": "bifteck ou rôti, 21,78 $/kg; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Épaule de porc fumée",
+   "cat": "Protéines",
+   "iga": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "note": "jambon picnic fumé, 6,59 $/kg; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Filet de bœuf entier sous-vide",
+   "cat": "Protéines",
+   "metro": {
+    "price": 16.99,
+    "unit": "$/lb",
+    "note": "37,46 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Rôti de filet mignon",
+   "cat": "Protéines",
+   "metro": {
+    "price": 19.99,
+    "unit": "$/lb",
+    "note": "44,07 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Saucisses La Fernandière 375 g",
+   "cat": "Protéines",
+   "metro": {
+    "price": 3.5,
+    "unit": "$",
+    "note": "2 pour 7 $ ou 4,99 $ l'un.",
+    "best": true
+   }
+  },
+  {
+   "p": "Crevettes 300-340 g",
+   "cat": "Protéines",
+   "metro": {
+    "price": 6.97,
+    "unit": "$",
+    "note": "couronne de crevettes Irrésistible 312 g, prix membre (8,99 $ sinon), jeu-ven-sam seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Queues de langoustines Aqua Gems 454 g",
+   "cat": "Protéines",
+   "metro": {
+    "price": 14.99,
+    "unit": "$",
+    "note": "surgelées; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Crabe des neiges cuit 500 g",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 22,
+    "unit": "$",
+    "note": "grappes IFC; Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Queues de homard (4)",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 22,
+    "unit": "$",
+    "note": "une seule source (circulaires.club); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Crevettes cuites Provigo",
+   "cat": "Protéines",
+   "provigo": {
+    "price": 8,
+    "unit": "$",
+    "note": "crevettes cuites du Pacifique, format non précisé; une seule source (circulairecanada.com)",
+    "best": true
+   }
+  },
+  {
+   "p": "Saumon fumé",
+   "cat": "Protéines",
+   "iga": {
+    "price": 10.99,
+    "unit": "$",
+    "note": "Atlantique fumé surgelé 300 g; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Légumineuses 540 ml",
+   "cat": "Protéines",
+   "maxi": {
+    "price": 1.33,
+    "unit": "$",
+    "note": "Unico, limite de 12",
+    "best": true
+   }
+  },
+  {
+   "p": "Fèves Clark 398 ml",
+   "cat": "Protéines",
+   "maxi": {
+    "price": 1,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Carottes 3 lb",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "superc": {
+    "price": 0.99,
+    "unit": "$",
+    "note": "0,33 $/lb",
+    "best": true
+   }
+  },
+  {
+   "p": "Oignons 3 lb",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "superc": {
+    "price": 0.99,
+    "unit": "$",
+    "note": "oignons jaunes, 0,33 $/lb",
+    "best": true
+   }
+  },
+  {
+   "p": "Pommes de terre 10 lb",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "maxi": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "Russet, limite de 4",
+    "best": true
+   }
+  },
+  {
+   "p": "Mûres 170 g",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "superc": {
+    "price": 1.67,
+    "unit": "$",
+    "best": true
+   },
+   "iga": {
+    "price": 1.92,
+    "unit": "$",
+    "note": "prix membre Scène+; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement"
+   },
+   "maxi": {
+    "price": 1.99,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Framboises 170 g",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "superc": {
+    "price": 1.97,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Champignons 227 g",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "superc": {
+    "price": 1.47,
+    "unit": "$",
+    "note": "blancs",
+    "best": true
+   }
+  },
+  {
+   "p": "Courgettes",
+   "cat": "Légumes et fruits",
+   "rec": true,
+   "metro": {
+    "price": 1.44,
+    "unit": "$/lb",
+    "note": "3,17 $/kg; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Choux de Bruxelles",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 2.49,
+    "unit": "$",
+    "note": "454 g",
+    "best": true
+   }
+  },
+  {
+   "p": "Mini-concombres (6)",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 1.99,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Oignons rouges 3 lb",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 2.49,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Oranges sac 3 lb",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 3.49,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Prunes noires",
+   "cat": "Légumes et fruits",
+   "maxi": {
+    "price": 1.99,
+    "unit": "$/lb",
+    "note": "4,39 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Patates douces",
+   "cat": "Légumes et fruits",
+   "iga": {
+    "price": 0.97,
+    "unit": "$/lb",
+    "note": "chair orange, 2,14 $/kg; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Avocats (sac de 5)",
+   "cat": "Légumes et fruits",
+   "iga": {
+    "price": 2.97,
+    "unit": "$",
+    "note": "Hass, prix membre Scène+; une seule source (circulaires.club)",
+    "best": true
+   },
+   "provigo": {
+    "price": 3,
+    "unit": "$",
+    "note": "Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club"
+   }
+  },
+  {
+   "p": "Canneberges 340 g",
+   "cat": "Légumes et fruits",
+   "iga": {
+    "price": 1.92,
+    "unit": "$",
+    "note": "prix membre Scène+; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   },
+   "superc": {
+    "price": 1.97,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)"
+   }
+  },
+  {
+   "p": "Brocoli (couronne)",
+   "cat": "Légumes et fruits",
+   "metro": {
+    "price": 1.44,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Raisins verts ou noirs",
+   "cat": "Légumes et fruits",
+   "metro": {
+    "price": 2.88,
+    "unit": "$/lb",
+    "note": "gros raisins, 6,35 $/kg",
+    "best": true
+   }
+  },
+  {
+   "p": "Laitue Duo",
+   "cat": "Légumes et fruits",
+   "metro": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "Gen V",
+    "best": true
+   }
+  },
+  {
+   "p": "Bleuets 340 g",
+   "cat": "Légumes et fruits",
+   "provigo": {
+    "price": 4.77,
+    "unit": "$",
+    "note": "Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Pommes 4 lb",
+   "cat": "Légumes et fruits",
+   "provigo": {
+    "price": 3.5,
+    "unit": "$",
+    "note": "McIntosh ou Cortland; Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Pommes 3 lb",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 2.88,
+    "unit": "$",
+    "note": "Empire, Spartan, Russet ou Rosinette",
+    "best": true
+   }
+  },
+  {
+   "p": "Légumes en conserve 341/398 ml",
+   "cat": "Légumes et fruits",
+   "superc": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "Géant Vert ou Le Sieur, 4 pour 5 $",
+    "best": true
+   }
+  },
+  {
+   "p": "Fruits surgelés Irrésistible 400-600 g",
+   "cat": "Légumes et fruits",
+   "metro": {
+    "price": 3.99,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Huile d'olive 750 ml-1 L",
+   "cat": "Épicerie sèche",
+   "rec": true,
+   "iga": {
+    "price": 6.77,
+    "unit": "$",
+    "regular": 8.27,
+    "note": "Gallo 1 L, prix appli, 10 au 12 déc. seulement, limite de 4 (8,27 $ sinon); Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâtes Catelli",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "325/454 g; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâtes Barilla 340-410 g",
+   "cat": "Épicerie sèche",
+   "provigo": {
+    "price": 1.66,
+    "unit": "$",
+    "note": "penne rigate; une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Gruau instantané Quaker",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "232/344 g; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Céréales General Mills",
+   "cat": "Épicerie sèche",
+   "superc": {
+    "price": 3.33,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   },
+   "iga": {
+    "price": 3.33,
+    "unit": "$",
+    "note": "Quaker, General Mills ou Post; une seule source (circulaires.club)"
+   }
+  },
+  {
+   "p": "Tomates Unico 796 ml",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1.33,
+    "unit": "$",
+    "note": "limite de 12",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâte de tomate Unico 156 ml",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1,
+    "unit": "$",
+    "note": "limite de 12",
+    "best": true
+   }
+  },
+  {
+   "p": "Bouillon Campbell's 900 ml",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "250/900 ml, limite de 6",
+    "best": true
+   }
+  },
+  {
+   "p": "Mélanges à sauce",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1,
+    "unit": "$",
+    "note": "St-Hubert ou Knorr 17-57 g",
+    "best": true
+   },
+   "iga": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "St-Hubert, sauce 398 ml ou mélange; une seule source (circulaires.club)"
+   }
+  },
+  {
+   "p": "Sauce St-Hubert 398 ml",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   },
+   "iga": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)"
+   }
+  },
+  {
+   "p": "Soupe Habitant 796 ml",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "prix membre Scène+; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Soupe St-Hubert 540 ml",
+   "cat": "Épicerie sèche",
+   "iga": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "soupe, chaudrée ou potage, prix membre Scène+; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Beurre d'arachide 750 g-1 kg",
+   "cat": "Épicerie sèche",
+   "metro": {
+    "price": 5.97,
+    "unit": "$",
+    "note": "Kraft",
+    "best": true
+   }
+  },
+  {
+   "p": "Sucre blanc 2 kg",
+   "cat": "Épicerie sèche",
+   "provigo": {
+    "price": 2,
+    "unit": "$",
+    "note": "Lantic/Rogers granulé; Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Vinaigre blanc 4 L",
+   "cat": "Épicerie sèche",
+   "maxi": {
+    "price": 1.5,
+    "unit": "$",
+    "note": "sans nom, limite de 6",
+    "best": true
+   }
+  },
+  {
+   "p": "Sauce chili Heinz 455 ml",
+   "cat": "Épicerie sèche",
+   "superc": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Ketchup ou mayonnaise",
+   "cat": "Épicerie sèche",
+   "superc": {
+    "price": 2.99,
+    "unit": "$",
+    "note": "Miracle Whip 890 ml; une seule source (circulaires.club)",
+    "best": true
+   },
+   "provigo": {
+    "price": 5,
+    "unit": "$",
+    "note": "ketchup Heinz 750 ml; une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club"
+   }
+  },
+  {
+   "p": "Biscuits Whippet 230-285 g",
+   "cat": "Collations et desserts",
+   "metro": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "Whippet ou Maxi Fruit 200/285 g",
+    "best": true
+   }
+  },
+  {
+   "p": "Craquelins",
+   "cat": "Collations et desserts",
+   "metro": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "Dare 125-225 g ou Cheez-It 191-200 g",
+    "best": true
+   }
+  },
+  {
+   "p": "Pattes d'ours Dare 168-210 g",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 2.5,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Gâteaux Vachon",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 2.67,
+    "unit": "$",
+    "note": "252-336 g; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Biscuits Leclerc 200-350 g",
+   "cat": "Collations et desserts",
+   "superc": {
+    "price": 2.75,
+    "unit": "$",
+    "note": "Célébration 240-350 g; une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Croustilles Lay's",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 2.77,
+    "unit": "$",
+    "note": "177/235 g; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Chocolats Merci ou Pot of Gold",
+   "cat": "Collations et desserts",
+   "maxi": {
+    "price": 5,
+    "unit": "$",
+    "note": "Merci 200 g ou Pot of Gold 243-245 g",
+    "best": true
+   }
+  },
+  {
+   "p": "Pastilles de chocolat Freddo 720-800 g",
+   "cat": "Collations et desserts",
+   "superc": {
+    "price": 12.99,
+    "unit": "$",
+    "note": "une seule source (circulaires.club)",
+    "best": true
+   }
+  },
+  {
+   "p": "Fondue au chocolat Chocolats Favoris",
+   "cat": "Collations et desserts",
+   "iga": {
+    "price": 6.5,
+    "unit": "$",
+    "note": "2 pour 12,99 $; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Friandises glacées Irrésistible",
+   "cat": "Collations et desserts",
+   "metro": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "prix membre (4,77 $ sinon)",
+    "best": true
+   }
+  },
+  {
+   "p": "Crème glacée Breyers 1,4 L",
+   "cat": "Collations et desserts",
+   "provigo": {
+    "price": 4,
+    "unit": "$",
+    "note": "Breyers ou Chapman's Collection; une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Tarte 8 po Provigo",
+   "cat": "Collations et desserts",
+   "provigo": {
+    "price": 6.5,
+    "unit": "$",
+    "note": "une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Chocolats Turtles",
+   "cat": "Collations et desserts",
+   "provigo": {
+    "price": 10,
+    "unit": "$",
+    "note": "une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Boursin 150/200 g",
+   "cat": "Collations et desserts",
+   "provigo": {
+    "price": 4.5,
+    "unit": "$",
+    "note": "Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Fromage P'tit Québec 400 g",
+   "cat": "Autres",
+   "rec": true,
+   "maxi": {
+    "price": 4.97,
+    "unit": "$",
+    "note": "400 g ou râpé 300/320 g, limite de 8 (7 $ ensuite)",
+    "best": true
+   },
+   "provigo": {
+    "price": 5.49,
+    "unit": "$",
+    "note": "une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club"
+   }
+  },
+  {
+   "p": "Fromage en bloc 400 g",
+   "cat": "Autres",
+   "iga": {
+    "price": 4.44,
+    "unit": "$",
+    "note": "Compliments 400 g ou râpé, prix membre Scène+ (4,99 $ sinon); Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   },
+   "metro": {
+    "price": 4.44,
+    "unit": "$",
+    "note": "Selection 375-400 g, tranché ou râpé, prix membre (4,99 $ sinon)"
+   }
+  },
+  {
+   "p": "Mozzarellissima Saputo 500 g",
+   "cat": "Autres",
+   "superc": {
+    "price": 5.99,
+    "unit": "$",
+    "best": true
+   }
+  },
+  {
+   "p": "Margarine Becel 637-800 g",
+   "cat": "Autres",
+   "iga": {
+    "price": 5.88,
+    "unit": "$",
+    "note": "prix membre Scène+ (6,99 $ sinon); Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Yogourt à boire",
+   "cat": "Autres",
+   "maxi": {
+    "price": 0.88,
+    "unit": "$",
+    "note": "Yop 200 ml",
+    "best": true
+   }
+  },
+  {
+   "p": "Pâtés et tourtières prêts-à-cuire",
+   "cat": "Autres",
+   "maxi": {
+    "price": 4.95,
+    "unit": "$",
+    "note": "St-Hubert 550-800 g, prix membre appli, sam 12 et dim 13 déc., limite de 4",
+    "best": true
+   },
+   "metro": {
+    "price": 5.97,
+    "unit": "$",
+    "note": "Plaisirs Gastronomiques 715-850 g, prix membre (7,99 $ sinon)"
+   }
+  },
+  {
+   "p": "Pizza",
+   "cat": "Autres",
+   "maxi": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "Resto Pizz ou Mikes 552-871 g",
+    "best": true
+   },
+   "metro": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "Mikes 777/871 g"
+   },
+   "provigo": {
+    "price": 3.5,
+    "unit": "$",
+    "note": "Ristorante ou Casa di Mama; une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club"
+   }
+  },
+  {
+   "p": "Produits St-Hubert surgelés",
+   "cat": "Autres",
+   "iga": {
+    "price": 9.99,
+    "unit": "$",
+    "note": "porc et poulet, choix variés; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement",
+    "best": true
+   }
+  },
+  {
+   "p": "Jus d'orange réfrigéré",
+   "cat": "Autres",
+   "maxi": {
+    "price": 4.75,
+    "unit": "$",
+    "regular": 6.5,
+    "note": "PC 2,5 L, prix membre appli, jeudi 10 et vendredi 11 déc. (6,50 $ sinon)",
+    "best": true
+   }
+  },
+  {
+   "p": "Boisson Silk 1,75/1,89 L",
+   "cat": "Autres",
+   "provigo": {
+    "price": 3.25,
+    "unit": "$",
+    "note": "Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  },
+  {
+   "p": "Boissons gazeuses",
+   "cat": "Autres",
+   "metro": {
+    "price": 3.33,
+    "unit": "$",
+    "note": "Pepsi ou Coke mini 6 × 222 ml",
+    "best": true
+   }
+  },
+  {
+   "p": "Eau pétillante 10-12 × 355 ml",
+   "cat": "Autres",
+   "superc": {
+    "price": 4.99,
+    "unit": "$",
+    "note": "Montellier ou Bubly, jeu-ven-sam seulement (5,99 $ ensuite)",
+    "best": true
+   },
+   "iga": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "Montellier ou bubly, prix membre Scène+ (6,99 $ sinon); une seule source (circulairecanada.com, édition N.-B.)"
+   }
+  },
+  {
+   "p": "Café moulu",
+   "cat": "Autres",
+   "metro": {
+    "price": 15.97,
+    "unit": "$",
+    "note": "Maxwell House 631-900 g; une seule source (circulaires.club)",
+    "best": true
+   },
+   "iga": {
+    "price": 22.86,
+    "unit": "$",
+    "note": "Tim Hortons 640-907 g ou 30 K-cup; Québec: circulaires.club; même prix dans l'édition N.-B. (circulairecanada.com) seulement"
+   }
+  },
+  {
+   "p": "Capsules de café Irrésistible 72 un.",
+   "cat": "Autres",
+   "metro": {
+    "price": 19.99,
+    "unit": "$",
+    "note": "prix membre (29,99 $ sinon), jeu-ven-sam",
+    "best": true
+   }
+  },
+  {
+   "p": "Café en grains Kicking Horse 454 g",
+   "cat": "Autres",
+   "provigo": {
+    "price": 17,
+    "unit": "$",
+    "note": "biologique; une seule source (circulairecanada.com); Provigo: pas de circulaire dans la Capitale-Nationale selon circulaires.club",
+    "best": true
+   }
+  }
+ ]
+}
