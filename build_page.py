@@ -82,6 +82,7 @@ td.none{color:var(--muted)}
 .empty-msg{color:var(--muted);padding:16px 0}
 .legend{margin-top:16px;font-size:13px;color:var(--muted)}
 .legend p{margin:6px 0}
+}
 dialog{border:0;padding:0;width:100%;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--fg);max-height:88vh;max-height:88dvh;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,0,0,.5)}
@@ -108,6 +109,21 @@ svg.chart text{fill:var(--muted);font-size:10px;font-family:system-ui,sans-serif
 .mini td:first-child,.mini th:first-child{text-align:left}
 .mini td,.mini th{text-align:right}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px}
+@media(min-width:1000px){
+  main{max-width:1240px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 40px;align-items:start;padding:28px 28px 64px}
+  .side{position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow-y:auto;padding-right:4px}
+  .side h1{font-size:24px}
+  .content{min-width:0}
+  .count{margin-top:14px}
+  table{font-size:16px}
+  th,td{padding:11px 8px}
+  thead th{top:0}
+  tbody tr:not(.cat):hover td{background:var(--panel)}
+  button.prod{font-size:16px}
+  .legend{max-width:720px}
+  /* fiche produit: panneau à droite au lieu de la feuille du bas */
+  dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:540px;border-radius:0}
+  .sheet-body{padding:8px 24px 40px}
 """
 
 JS = r"""
@@ -115,7 +131,7 @@ JS = r"""
 var D = __DATA__;
 var STORES = D.stores, WEEKS = D.weeks;           // WEEKS: plus récente d'abord
 var BYID = {}; STORES.forEach(function(s){ BYID[s.id] = s; });
-var MAX = 4;                                       // épiceries affichées à la fois (lisibilité sur téléphone)
+var MAX = window.matchMedia && window.matchMedia("(min-width:1000px)").matches ? 6 : 4;                                       // épiceries affichées à la fois (lisibilité sur téléphone)
 var MONTHS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 var KEY = "epicerie.stores";
 var SHAPES = [[0,0],[4,45],[3,-90],[4,0],[3,90],[6,0]]; // cercle, carré, triangle, losange, triangle inversé, hexagone
@@ -296,7 +312,7 @@ function renderTable(){
       : "Aucun prix cette semaine pour tes épiceries. Essaie d'en ajouter une autre."));
     return;
   }
-  var w = cs.length <= 2 ? 27 : cs.length === 3 ? 22 : 18;
+  var w = cs.length <= 2 ? 27 : cs.length === 3 ? 22 : cs.length === 4 ? 18 : cs.length === 5 ? 15 : 13;
   var colgroup = h("colgroup", null, h("col"), cs.map(function(){ return h("col", {style:"width:" + w + "%"}); }));
   var head = h("tr", null, h("th", null, "Produit"), cs.map(function(c){ return h("th", {"class":"s"}, icon(c, 12), c.name); }));
   var body = h("tbody");
@@ -430,12 +446,17 @@ function chart(series, rows, unit){
   var xh = s("line", {y1:T, y2:Hh - B, stroke:"var(--muted)", "stroke-width":"1", "stroke-dasharray":"3 3", style:"display:none"});
   svg.append(xh);
   series.forEach(function(sr){
-    var d = "", pen = false;
+    var prev = -1;
     sr.vals.forEach(function(v, j){
-      if (v == null){ pen = false; return; }
-      d += (pen ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1) + " "; pen = true;
+      if (v == null) return;
+      if (prev >= 0){
+        var gap = j - prev > 1;   // semaines sans rabais entre les deux points: trait pointillé
+        svg.append(s("line", {x1:X(prev).toFixed(1), y1:Y(sr.vals[prev]).toFixed(1), x2:X(j).toFixed(1), y2:Y(v).toFixed(1),
+          style:"stroke:var(--c-" + sr.store.id + ")", "stroke-width":sr.all ? "3" : "2", "stroke-linecap":"round",
+          "stroke-dasharray":gap ? "2 5" : "none", opacity:gap ? ".75" : "1"}));
+      }
+      prev = j;
     });
-    svg.append(s("path", {d:d, fill:"none", style:"stroke:var(--c-" + sr.store.id + ")", "stroke-width":sr.all ? "3" : "2", "stroke-linejoin":"round", "stroke-linecap":"round"}));
   });
   series.forEach(function(sr){ sr.vals.forEach(function(v, j){ if (v != null) svg.append(shape(sr.store, X(j), Y(v), 4)); }); });
 
@@ -477,6 +498,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rabais d'épicerie – région de Québec</title><style>__CSS__</style></head>
 <body><main>
+<aside class="side">
 <h1>Rabais d'épicerie</h1>
 <p class="sub">Circulaires de la semaine · région de Québec</p>
 
@@ -497,6 +519,8 @@ PAGE = """<!DOCTYPE html>
   <button type="button" class="chip" id="modeAll" aria-pressed="false">Tous les spéciaux</button>
 </div>
 <div class="count" id="count"></div>
+</aside>
+<section class="content">
 <div id="tableBox"><noscript><p class="empty-msg">Cette page demande JavaScript pour afficher le tableau.</p></noscript></div>
 
 <div class="legend">
@@ -505,6 +529,7 @@ PAGE = """<!DOCTYPE html>
 <p id="comment"></p>
 <p>Prix tirés des circulaires et des sites des épiceries, à valider en magasin: ils peuvent varier selon la succursale. Projet personnel, non affilié à Maxi, IGA, Metro, Provigo, Super C ni Adonis.</p>
 </div>
+</section>
 </main>
 
 <dialog id="sheet" aria-labelledby="sheetTitle">
