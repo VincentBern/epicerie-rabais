@@ -37,7 +37,7 @@ Lecture surtout sur téléphone: tableau étroit, 4 épiceries à la fois (6 sur
 
 ## Source et réseau (sessions nuage)
 
-Source unique de la collecte: circulaires.com (pages-images complètes des circulaires Maxi, IGA, Metro, Super C; lues une à une). Elle est autorisée dans l'environnement « epicerie » (Vincent l'a ajoutée le 12 déc. 2026). Les autres sources (circulaires.club, circulairecanada.com, etc.) sont abandonnées: ne pas les ajouter sans que Vincent le demande. Ne pas contourner un blocage (curl, miroirs, faux User-Agent): le dire.
+Source unique de la collecte: circulaires.com (pages-images complètes des circulaires; lues une à une): www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/, /provigo/, /marche-adonis/. Elle est autorisée dans l'environnement « epicerie » (Vincent l'a ajoutée le 12 déc. 2026). Les autres sources (circulaires.club, circulairecanada.com, etc.) sont abandonnées: ne pas les ajouter sans que Vincent le demande. Ne pas contourner un blocage (curl, miroirs, faux User-Agent): le dire.
 
 ## Préférences de Vincent
 

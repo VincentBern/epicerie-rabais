@@ -10,7 +10,7 @@ Remplace les parties du skill `maxi-flyer-deals` qui dépendent de `db_get`/`db_
 
 ## Source unique: circulaires.com
 - Seule source de la collecte (décision de Vincent, 12 déc. 2026): les circulaires complètes de circulaires.com, qui donnent tous les rabais. Ne plus consulter circulaires.club, circulairecanada.com, circulaire-en-ligne.ca, kimbino.ca, maxi.ca, flyers.iga.net ni les sites officiels.
-- Pages: www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/ (version image: /<enseigne>/circulaire/); chercher de la même façon la page de Provigo et d'Adonis sur circulaires.com.
+- Pages: www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/, /provigo/, /marche-adonis/ (version image: /<enseigne>/circulaire/).
 - Les pages sont des images de circulaire, sans prix en texte: télécharger les pages d'image avec `curl -sL` (User-Agent par défaut) dans le scratchpad, les lire une à une (vision) et n'enregistrer que les prix et formats clairement lisibles. Ne jamais deviner un prix illisible.
 - Réseau: l'environnement « epicerie » autorise circulaires.com et www.circulaires.com (domaine des images compris). Ne pas contourner un blocage (403 du proxy, faux User-Agent, miroir): le dire dans le message final et dans le commentaire du JSON, et ne rien inventer.
 - Corroboration: une seule source, donc pas de note « une seule source », pas de « ? » et pas d'interdiction de 🔥 pour cette raison. Le commentaire du JSON dit seulement ce qui a été lu (enseignes, dates, pages manquantes ou illisibles). Les encadrés « peut-être prix courant » ou semblables sont notés tels quels.
