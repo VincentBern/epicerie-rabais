@@ -82,7 +82,6 @@ td.none{color:var(--muted)}
 .empty-msg{color:var(--muted);padding:16px 0}
 .legend{margin-top:16px;font-size:13px;color:var(--muted)}
 .legend p{margin:6px 0}
-}
 dialog{border:0;padding:0;width:100%;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--fg);max-height:88vh;max-height:88dvh;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(0,0,0,.5)}
@@ -124,6 +123,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   /* fiche produit: panneau à droite au lieu de la feuille du bas */
   dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:540px;border-radius:0}
   .sheet-body{padding:8px 24px 40px}
+}
 """
 
 JS = r"""
@@ -338,7 +338,7 @@ dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); })
 dlg.addEventListener("close", function(){ document.documentElement.classList.remove("lock"); });
 
 function unitLabel(pk){ return pk === "g" ? "$/100 g" : pk === "ml" ? "$/100 ml" : "$/unité"; }
-function mu(n){ return n.toFixed(n < 1 ? 3 : 2).replace(".", ","); }
+function mu(n){ return n.toFixed(2).replace(".", ","); }   // prix normalisés arrondis au cent
 
 /* Historique global: même aliment (id canonique) malgré marques et formats, prix ramené au 100 g / 100 ml / unité,
    meilleur prix de la semaine toutes épiceries confondues + une courbe par épicerie choisie. */
@@ -428,37 +428,55 @@ function weekTable(rows, series){
     h("table", {"class":"mini"}, h("thead", null, h("tr", null, h("th", null, "Semaine du"),
       series.map(function(sr){ return h("th", null, sr.store.name); }))), tb));
 }
+function niceTicks(lo, hi){
+  var span = hi - lo;
+  if (span < 0.02){ lo -= 0.01; hi += 0.01; span = hi - lo; }
+  var raw = span / 3, pow = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / pow;
+  var step = Math.max(0.01, (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * pow);
+  var t0 = Math.max(0, Math.floor(lo / step + 1e-9) * step), t1 = Math.ceil(hi / step - 1e-9) * step, out = [];
+  for (var v = t0; v <= t1 + step / 2; v += step) out.push(Math.round(v * 10000) / 10000);
+  return out;
+}
 function chart(series, rows, unit){
-  var W = 320, Hh = 170, L = 42, R = 14, T = 12, B = 26, n = rows.length;
+  var W = 320, Hh = 180, L = 40, R = 14, T = 14, B = 28, n = rows.length;
   var all = [].concat.apply([], series.map(function(x){ return x.vals.filter(function(v){ return v != null; }); }));
-  var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
-  if (hi - lo < 0.01){ lo -= 0.5; hi += 0.5; } else { var pad = (hi - lo) * 0.15; lo = Math.max(0, lo - pad); hi += pad; }
+  var tk = niceTicks(Math.min.apply(null, all), Math.max.apply(null, all)), lo = tk[0], hi = tk[tk.length - 1];
   function X(j){ return L + j * (W - L - R) / (n - 1); }
   function Y(v){ return T + (hi - v) / (hi - lo) * (Hh - T - B); }
   var svg = s("svg", {viewBox:"0 0 " + W + " " + Hh, "class":"chart", role:"img", "aria-label":"Courbe de l'historique des prix"});
-  [lo, (lo + hi) / 2, hi].forEach(function(v){
-    svg.append(s("line", {x1:L, x2:W - R, y1:Y(v), y2:Y(v), stroke:"var(--line)", "stroke-width":"1"}));
-    svg.append(s("text", {x:L - 5, y:Y(v) + 3, "text-anchor":"end"}, money(v)));
+  var gid = "g" + Math.floor(Math.random() * 1e6);
+  svg.append(s("defs", null, s("linearGradient", {id:gid, x1:"0", y1:"0", x2:"0", y2:"1"},
+    s("stop", {offset:"0", "stop-color":"var(--c-all)", "stop-opacity":".16"}), s("stop", {offset:"1", "stop-color":"var(--c-all)", "stop-opacity":"0"}))));
+  tk.forEach(function(v){
+    svg.append(s("line", {x1:L, x2:W - R, y1:Y(v), y2:Y(v), stroke:"var(--line)", "stroke-width":"1", opacity:".8"}));
+    svg.append(s("text", {x:L - 6, y:Y(v) + 3, "text-anchor":"end"}, money(v)));
   });
   rows.forEach(function(r, j){
-    if (n <= 6 || j === 0 || j === n - 1) svg.append(s("text", {x:X(j), y:Hh - 8, "text-anchor":j === 0 ? "start" : j === n - 1 ? "end" : "middle"}, fmtD(r.week.start)));
+    if (n <= 6 || j === 0 || j === n - 1) svg.append(s("text", {x:X(j), y:Hh - 9, "text-anchor":j === 0 ? "start" : j === n - 1 ? "end" : "middle"}, fmtD(r.week.start)));
   });
-  var xh = s("line", {y1:T, y2:Hh - B, stroke:"var(--muted)", "stroke-width":"1", "stroke-dasharray":"3 3", style:"display:none"});
+  var xh = s("line", {y1:T, y2:Hh - B, stroke:"var(--muted)", "stroke-width":"1", "stroke-dasharray":"2 4", style:"display:none"});
   svg.append(xh);
-  series.forEach(function(sr){
-    var prev = -1;
-    sr.vals.forEach(function(v, j){
-      if (v == null) return;
-      if (prev >= 0){
-        var gap = j - prev > 1;   // semaines sans rabais entre les deux points: trait pointillé
-        svg.append(s("line", {x1:X(prev).toFixed(1), y1:Y(sr.vals[prev]).toFixed(1), x2:X(j).toFixed(1), y2:Y(v).toFixed(1),
-          style:"stroke:var(--c-" + sr.store.id + ")", "stroke-width":sr.all ? "3" : "2", "stroke-linecap":"round",
-          "stroke-dasharray":gap ? "2 5" : "none", opacity:gap ? ".75" : "1"}));
+  function pts(sr){ var o = []; sr.vals.forEach(function(v, j){ if (v != null) o.push([j, v]); }); return o; }
+  function P(p){ return X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }
+  // zone sous la courbe globale
+  var g = series.filter(function(x){ return x.all; })[0];
+  if (g){ var gp = pts(g); if (gp.length > 1) svg.append(s("path", {d:"M" + gp.map(P).join(" L") + " L" + X(gp[gp.length - 1][0]).toFixed(1) + " " + (Hh - B) + " L" + X(gp[0][0]).toFixed(1) + " " + (Hh - B) + " Z", fill:"url(#" + gid + ")"})); }
+  // traits: d'abord les épiceries (fins), puis la courbe globale par-dessus; plein = semaines consécutives, pointillé = semaines sans rabais entre deux points
+  series.slice().sort(function(a, b){ return (a.all ? 1 : 0) - (b.all ? 1 : 0); }).forEach(function(sr){
+    var p = pts(sr), run = [], col = "var(--c-" + sr.store.id + ")", wd = sr.all ? 2.5 : 1.75;
+    function flush(){ if (run.length > 1) svg.append(s("path", {d:"M" + run.map(P).join(" L"), fill:"none", style:"stroke:" + col, "stroke-width":wd, "stroke-linejoin":"round", "stroke-linecap":"round", opacity:sr.all ? "1" : ".9"})); run = []; }
+    p.forEach(function(pt, i){
+      if (i > 0 && pt[0] - p[i - 1][0] > 1){
+        flush();
+        svg.append(s("path", {d:"M" + P(p[i - 1]) + " L" + P(pt), fill:"none", style:"stroke:" + col, "stroke-width":sr.all ? 1.75 : 1.25, "stroke-dasharray":"1 5", "stroke-linecap":"round", opacity:".7"}));
       }
-      prev = j;
+      run.push(pt);
     });
+    flush();
   });
-  series.forEach(function(sr){ sr.vals.forEach(function(v, j){ if (v != null) svg.append(shape(sr.store, X(j), Y(v), 4)); }); });
+  series.slice().sort(function(a, b){ return (a.all ? 1 : 0) - (b.all ? 1 : 0); }).forEach(function(sr){
+    sr.vals.forEach(function(v, j){ if (v != null) svg.append(shape(sr.store, X(j), Y(v), sr.all ? 4 : 3.5)); });
+  });
 
   var readout = h("div", {"class":"readout", "aria-live":"polite"});
   function show(j){
