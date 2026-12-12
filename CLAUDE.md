@@ -35,9 +35,9 @@ Répondre en français (Québec, tutoiement).
 
 Lecture surtout sur téléphone: tableau étroit, 4 épiceries à la fois (6 sur bureau ≥ 1000 px, avec colonne latérale collante et fiche produit en panneau à droite). Filtre « ★ Recommandés » par défaut. Garder la page sans dépendances externes.
 
-## Réseau (sessions nuage)
+## Source et réseau (sessions nuage)
 
-L'environnement « epicerie » n'autorise que quelques sites: metro.ca, superc.ca, provigo.ca, maxi.ca, iga.net, circulaires.club, circulairecanada.com, circulaire-en-ligne.ca, kimbino.ca. circulaires.com (images de circulaires, sans prix en texte) n'y est pas: Vincent doit l'ajouter lui-même dans « Allowed domains » de l'environnement. Ne pas contourner un blocage (curl, miroirs, faux User-Agent): le dire.
+Source unique de la collecte: circulaires.com (pages-images complètes des circulaires Maxi, IGA, Metro, Super C; lues une à une). Elle est autorisée dans l'environnement « epicerie » (Vincent l'a ajoutée le 12 déc. 2026). Les autres sources (circulaires.club, circulairecanada.com, etc.) sont abandonnées: ne pas les ajouter sans que Vincent le demande. Ne pas contourner un blocage (curl, miroirs, faux User-Agent): le dire.
 
 ## Préférences de Vincent
 
