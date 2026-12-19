@@ -63,6 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .modes{display:flex;gap:8px;margin:10px 0 0}
 .modes .chip{flex:1;justify-content:center;padding:0 8px}
 .star{color:var(--best);font-size:13px}
+.pct{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--best);font-size:12px;font-weight:600;white-space:nowrap}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
 th,td{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{position:sticky;top:0;z-index:2;background:var(--bg);font-size:12px;color:var(--muted);font-weight:600;vertical-align:bottom;overflow-wrap:anywhere}
@@ -211,7 +212,26 @@ function bests(it, ids){
 
 /* ---------- état ---------- */
 var REC_KEY = "epicerie.recOnly";
-var sel = loadSel(), q = "", wi = 0, statusTimer, recOnly = loadRec();
+var SORT_KEY = "epicerie.sortPct";
+var sel = loadSel(), q = "", wi = 0, statusTimer, recOnly = loadRec(), sortPct = loadSort();
+function loadSort(){ try { return localStorage.getItem(SORT_KEY) === "1"; } catch (e) { return false; } }
+function saveSort(){ try { localStorage.setItem(SORT_KEY, sortPct ? "1" : "0"); } catch (e) {} }
+function renderSort(){
+  $("#sortCat").setAttribute("aria-pressed", String(!sortPct));
+  $("#sortPct").setAttribute("aria-pressed", String(sortPct));
+}
+/* % de rabais d'un produit: le plus gros parmi les épiceries choisies (prix vs prix régulier de la même offre) */
+function discount(it, cs){
+  var best = null;
+  cs.forEach(function(c){
+    var o = it[c.id];
+    if (has(o) && o.regular != null && o.regular > 0 && o.price >= 0 && o.price < o.regular){
+      var d = 1 - o.price / o.regular;
+      if (best === null || d > best) best = d;
+    }
+  });
+  return best;
+}
 function loadRec(){ try { return localStorage.getItem(REC_KEY) !== "0"; } catch (e) { return true; } }
 function saveRec(){ try { localStorage.setItem(REC_KEY, recOnly ? "1" : "0"); } catch (e) {} }
 function renderMode(){
@@ -293,16 +313,32 @@ function renderTable(){
   // Filtre « Recommandés »: seulement sans recherche, et seulement si la semaine contient des produits marqués
   var useRec = recOnly && !nq && wk.items.some(function(it){ return it.rec; });
   box.textContent = "";
+  var nodisc = 0;
   wk.items.forEach(function(it){
     if (!cs.some(function(c){ return has(it[c.id]); })){ hidden++; return; }
     if (nq && norm(it.p).indexOf(nq) < 0) return;
     if (useRec && !it.rec){ lowrec++; return; }
     shown++;
+    if (sortPct){
+      var dd = discount(it, cs); if (dd === null) nodisc++;
+      if (!groups.length) groups.push({c:null, items:[]});
+      groups[0].items.push(it); return;
+    }
     var c = it.cat || "Autres", g = groups.filter(function(x){ return x.c === c; })[0];
     if (!g){ g = {c:c, items:[]}; groups.push(g); }
     g.items.push(it);
   });
+  if (sortPct && groups.length){
+    // plus gros % d'abord; sans prix régulier à la fin (ordre de la circulaire conservé)
+    var ranked = groups[0].items.map(function(it, i){ return {it:it, d:discount(it, cs), i:i}; });
+    ranked.sort(function(a, b){
+      if ((a.d === null) !== (b.d === null)) return a.d === null ? 1 : -1;
+      return (b.d || 0) - (a.d || 0) || a.i - b.i;
+    });
+    groups[0].items = ranked.map(function(r){ return r.it; });
+  }
   $("#count").textContent = shown + (shown > 1 ? " produits" : " produit") +
+    (sortPct && nodisc ? " · " + nodisc + " sans prix régulier, à la fin" : "") +
     (lowrec ? " · " + lowrec + " autres spéciaux masqués" : "") +
     (hidden && !nq ? " · " + hidden + " sans prix dans tes épiceries" : "") +
     (nq && recOnly ? " · recherche dans tous les spéciaux" : "");
@@ -317,13 +353,14 @@ function renderTable(){
   var head = h("tr", null, h("th", null, "Produit"), cs.map(function(c){ return h("th", {"class":"s"}, icon(c, 12), c.name); }));
   var body = h("tbody");
   groups.forEach(function(g){
-    body.append(h("tr", {"class":"cat"}, h("td", {colspan:String(cs.length + 1)}, g.c)));
+    if (g.c !== null) body.append(h("tr", {"class":"cat"}, h("td", {colspan:String(cs.length + 1)}, g.c)));
     g.items.forEach(function(it){
       var b = bests(it, cs.map(function(c){ return c.id; }));
       var tr = h("tr", {onclick:function(){ openSheet(it); }},
         h("td", null, h("button", {type:"button", "class":"prod", "aria-haspopup":"dialog",
           onclick:function(e){ e.stopPropagation(); openSheet(it); }},
-          it.rec && !useRec ? h("span", {"class":"star"}, "★ ") : null, it.p)),
+          it.rec && !useRec ? h("span", {"class":"star"}, "★ ") : null, it.p,
+          sortPct && discount(it, cs) !== null ? h("span", {"class":"pct"}, "−" + Math.round(discount(it, cs) * 100) + " %") : null)),
         cs.map(function(c){ return cell(it[c.id], !!b[c.id]); }));
       body.append(tr);
     });
@@ -506,8 +543,10 @@ $("#newer").addEventListener("click", function(){ go(-1); });
 $("#q").addEventListener("input", function(e){ q = e.target.value; renderTable(); });
 $("#modeRec").addEventListener("click", function(){ recOnly = true; saveRec(); renderMode(); renderTable(); });
 $("#modeAll").addEventListener("click", function(){ recOnly = false; saveRec(); renderMode(); renderTable(); });
+$("#sortCat").addEventListener("click", function(){ sortPct = false; saveSort(); renderSort(); renderTable(); });
+$("#sortPct").addEventListener("click", function(){ sortPct = true; saveSort(); renderSort(); renderTable(); });
 wi = initWeek();
-renderMode(); renderWeek(); renderChips(); renderTable();
+renderSort(); renderMode(); renderWeek(); renderChips(); renderTable();
 })();
 """
 
@@ -536,6 +575,10 @@ PAGE = """<!DOCTYPE html>
   <button type="button" class="chip" id="modeRec" aria-pressed="true">★ Recommandés</button>
   <button type="button" class="chip" id="modeAll" aria-pressed="false">Tous les spéciaux</button>
 </div>
+<div class="modes" role="group" aria-label="Ordre du tableau">
+  <button type="button" class="chip" id="sortCat" aria-pressed="true">Par catégorie</button>
+  <button type="button" class="chip" id="sortPct" aria-pressed="false">% de rabais ↓</button>
+</div>
 <div class="count" id="count"></div>
 </aside>
 <section class="content">
@@ -543,6 +586,7 @@ PAGE = """<!DOCTYPE html>
 
 <div class="legend">
 <p>★ Recommandés = les rabais qui valent vraiment la peine (bon rabais ou aliment de base à bas prix). « Tous les spéciaux » affiche l'ensemble des rabais relevés; la recherche fouille toujours dans tous les spéciaux.</p>
+<p>Tri « % de rabais »: le rabais est calculé entre le prix en spécial et le prix régulier indiqué dans la circulaire, pour la meilleure de tes épiceries choisies. Les produits sans prix régulier sont à la fin.</p>
 <p>Touche un produit pour voir le détail et l'historique de son prix. En gras vert: le meilleur prix entre tes épiceries. * = note dans le détail (limite d'achat, prix membre, une seule source…). Prix en dollars; l'unité (/lb, /kg) est sous le prix.</p>
 <p id="comment"></p>
 <p>Prix tirés des circulaires et des sites des épiceries, à valider en magasin: ils peuvent varier selon la succursale. Projet personnel, non affilié à Maxi, IGA, Metro, Provigo, Super C ni Adonis.</p>
