@@ -761,6 +761,7 @@
   },
   {
    "p": "Sauce St-Hubert 398 ml",
+   "id": "sauce-brune",
    "cat": "Épicerie sèche",
    "maxi": {
     "price": 1.25,
@@ -1375,6 +1376,7 @@
   },
   {
    "p": "Sauce VH",
+   "id": "sauce-asiatique-vh",
    "cat": "Épicerie sèche",
    "maxi": {
     "price": 2.99,

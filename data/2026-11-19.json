@@ -799,6 +799,7 @@
   {
    "cat": "Épicerie sèche",
    "p": "Sauce VH 341-381 ml",
+   "id": "sauce-asiatique-vh",
    "superc": {
     "price": 2.18,
     "unit": "$",

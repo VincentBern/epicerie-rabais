@@ -299,6 +299,7 @@
   },
   {
    "p": "Sauce St-Hubert 398 ml",
+   "id": "sauce-brune",
    "cat": "Épicerie sèche",
    "superc": {
     "price": 1.25,
@@ -5726,6 +5727,7 @@
   },
   {
    "p": "Sauce VH 341-381 ml",
+   "id": "sauce-asiatique-vh",
    "cat": "Épicerie sèche",
    "metro": {
     "price": 2.99,
