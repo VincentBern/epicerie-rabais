@@ -20,6 +20,8 @@ import os
 import re
 import unicodedata
 
+from categories import CATEGORIES, classify
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # Ordre = ordre d'affichage. Couleurs: palette catégorielle validée (clair / sombre),
@@ -69,7 +71,14 @@ th,td{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);vertic
 thead th{position:sticky;top:0;z-index:2;background:var(--bg);font-size:12px;color:var(--muted);font-weight:600;vertical-align:bottom;overflow-wrap:anywhere}
 th.s,td.pc{text-align:right}
 th.s svg{display:block;margin:0 0 3px auto}
-tr.cat td{background:var(--panel);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px;text-align:left}
+tr.cat td{background:var(--panel);padding:0;text-align:left}
+button.catbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 10px 4px 6px;border:0;background:none;text-align:left;font-size:15px;font-weight:600}
+button.catbtn .chev{flex:none;width:9px;height:9px;margin:0 5px 0 4px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+button.catbtn[aria-expanded=true] .chev{transform:translateY(-2px) rotate(45deg)}
+button.catbtn .cn{flex:1}
+button.catbtn .n{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.catbar{display:flex;justify-content:flex-end}
+.catbar button{min-height:44px;padding:0 6px;border:0;background:none;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 tbody tr:not(.cat){cursor:pointer}
 button.prod{border:0;background:none;padding:0;text-align:left;line-height:1.3;font-size:15px;overflow-wrap:anywhere}
 td.pc{white-space:nowrap}
@@ -252,6 +261,16 @@ function say(msg){
 }
 function cols(){ return STORES.filter(function(st){ return sel.indexOf(st.id) >= 0; }); }
 
+/* catégories repliées ou dépliées: choix mémorisé séparément pour « Recommandés » (dépliées au départ)
+   et « Tous les spéciaux » (repliées au départ, la liste est longue) */
+var CAT_KEY = "epicerie.cats", catOpen = loadCats();
+function loadCats(){
+  try { var o = JSON.parse(localStorage.getItem(CAT_KEY)); if (o && o.rec && o.all) return o; } catch (e) {}
+  return {rec:{}, all:{}};
+}
+function saveCats(){ try { localStorage.setItem(CAT_KEY, JSON.stringify(catOpen)); } catch (e) {} }
+function isOpen(mode, c){ var v = catOpen[mode][c]; return v == null ? mode === "rec" : v; }
+
 /* index: semaine -> clé de produit -> produit */
 var IDX = {};
 WEEKS.forEach(function(w){ var m = {}; w.items.forEach(function(it){ (m[keyOf(it)] = m[keyOf(it)] || []).push(it); }); IDX[w.start] = m; });
@@ -328,6 +347,7 @@ function renderTable(){
     if (!g){ g = {c:c, items:[]}; groups.push(g); }
     g.items.push(it);
   });
+  if (!sortPct) groups.sort(function(a, b){ return D.cats.indexOf(a.c) - D.cats.indexOf(b.c); });
   if (sortPct && groups.length){
     // plus gros % d'abord; sans prix régulier à la fin (ordre de la circulaire conservé)
     var ranked = groups[0].items.map(function(it, i){ return {it:it, d:discount(it, cs), i:i}; });
@@ -351,9 +371,25 @@ function renderTable(){
   var w = cs.length <= 2 ? 27 : cs.length === 3 ? 22 : cs.length === 4 ? 18 : cs.length === 5 ? 15 : 13;
   var colgroup = h("colgroup", null, h("col"), cs.map(function(){ return h("col", {style:"width:" + w + "%"}); }));
   var head = h("tr", null, h("th", null, "Produit"), cs.map(function(c){ return h("th", {"class":"s"}, icon(c, 12), c.name); }));
-  var body = h("tbody");
-  groups.forEach(function(g){
-    if (g.c !== null) body.append(h("tr", {"class":"cat"}, h("td", {colspan:String(cs.length + 1)}, g.c)));
+  // Une recherche déplie toujours tout, sans toucher aux choix mémorisés
+  var mode = useRec ? "rec" : "all", bodies = [], sections = [];
+  var allBtn = h("button", {type:"button", onclick:function(){
+    var open = !sections.every(function(x){ return x.open; });
+    sections.forEach(function(x){ x.set(open); }); syncAll();
+  }});
+  function syncAll(){ allBtn.textContent = sections.every(function(x){ return x.open; }) ? "Tout replier" : "Tout déplier"; }
+  groups.forEach(function(g, gi){
+    var body = h("tbody", {id:"cat" + gi});
+    if (g.c !== null){
+      var btn = h("button", {type:"button", "class":"catbtn", "aria-controls":"cat" + gi, onclick:function(){ sec.set(!sec.open); syncAll(); }},
+        h("span", {"class":"chev", "aria-hidden":"true"}), h("span", {"class":"cn"}, g.c), h("span", {"class":"n"}, String(g.items.length)));
+      var sec = {open:nq ? true : isOpen(mode, g.c),
+        show:function(){ btn.setAttribute("aria-expanded", String(sec.open)); body.hidden = !sec.open; },
+        set:function(v){ sec.open = v; if (!nq){ catOpen[mode][g.c] = v; saveCats(); } sec.show(); }};
+      sec.show(); sections.push(sec);
+      bodies.push(h("tbody", null, h("tr", {"class":"cat"}, h("td", {colspan:String(cs.length + 1)}, btn))));
+    }
+    bodies.push(body);
     g.items.forEach(function(it){
       var b = bests(it, cs.map(function(c){ return c.id; }));
       var tr = h("tr", {onclick:function(){ openSheet(it); }},
@@ -365,7 +401,8 @@ function renderTable(){
       body.append(tr);
     });
   });
-  box.append(h("table", null, colgroup, h("thead", null, head), body));
+  if (sections.length > 1){ syncAll(); box.append(h("div", {"class":"catbar"}, allBtn)); }
+  box.append(h("table", null, colgroup, h("thead", null, head), bodies));
 }
 
 /* ---------- fiche produit + historique ---------- */
@@ -586,6 +623,7 @@ PAGE = """<!DOCTYPE html>
 
 <div class="legend">
 <p>★ Recommandés = les rabais qui valent vraiment la peine (bon rabais ou aliment de base à bas prix). « Tous les spéciaux » affiche l'ensemble des rabais relevés; la recherche fouille toujours dans tous les spéciaux.</p>
+<p>Touche une catégorie pour la replier ou la déplier; ton choix est gardé sur cet appareil. Viandes et poissons nature surgelés restent avec les viandes et les poissons.</p>
 <p>Tri « % de rabais »: le rabais est calculé entre le prix en spécial et le prix régulier indiqué dans la circulaire, pour la meilleure de tes épiceries choisies. Les produits sans prix régulier sont à la fin.</p>
 <p>Touche un produit pour voir le détail et l'historique de son prix. En gras vert: le meilleur prix entre tes épiceries. * = note dans le détail (limite d'achat, prix membre, une seule source…). Prix en dollars; l'unité (/lb, /kg) est sous le prix.</p>
 <p id="comment"></p>
@@ -702,10 +740,12 @@ def unit_price(o, pname):
 
 
 def enrich(week, known):
-    """Ajoute id canonique et prix normalisé (pu/pk) à chaque offre; ne modifie pas les fichiers data/."""
+    """Ajoute id canonique et prix normalisé (pu/pk) à chaque offre; ne modifie pas les fichiers data/.
+    Remplace aussi `cat` par le rayon affiché (voir categories.py)."""
     for it in week["items"]:
         if not it.get("id"):
             it["id"] = canon_id(it["p"])
+        it["cat"] = classify(it["p"], it.get("cat"), plain)
         for k in known:
             o = it.get(k)
             if isinstance(o, dict):
@@ -761,13 +801,26 @@ def report_ids(weeks):
         print(f"{n} × {p}")
 
 
+def report_cats(weeks):
+    """Contrôle: produits de chaque rayon, toutes semaines confondues (python3 build_page.py --cats)."""
+    by = {c: set() for c in CATEGORIES}
+    for w in weeks:
+        for it in w["items"]:
+            by[it["cat"]].add(it["p"])
+    for c, names in by.items():
+        print(f"== {c} ({len(names)}) ==")
+        print(" | ".join(sorted(names)))
+
+
 def main():
     weeks = load_weeks()
+    if "--cats" in __import__("sys").argv:
+        report_cats(weeks)
     if "--ids" in __import__("sys").argv:
         report_ids(weeks)
     if not weeks:
         raise SystemExit("Aucune donnée dans data/")
-    data = {"stores": [{"id": s["id"], "name": s["name"]} for s in STORES], "weeks": weeks}
+    data = {"stores": [{"id": s["id"], "name": s["name"]} for s in STORES], "cats": CATEGORIES, "weeks": weeks}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = JS.replace("__DATA__", blob)
     css = CSS.replace("__STORECSS__", store_css())

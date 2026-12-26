@@ -8,6 +8,7 @@ Répondre en français (Québec, tutoiement).
 
 - `data/AAAA-MM-JJ.json`: une semaine (nom = jeudi de début). C'est la seule source de vérité et l'historique.
 - `canon.json`: marques à ignorer + alias pour regrouper un même aliment malgré marques et formats.
+- `categories.py`: rayons (catégories repliables de la page) et règles de classement selon le nom du produit. Contrôle: `python3 build_page.py --cats`.
 - `build_page.py`: lit `data/` et `canon.json`, génère `index.html` (tout est intégré, la page est statique) et `archive/`. **Ne jamais modifier `index.html` ni `archive/` à la main**: relancer `python3 build_page.py`.
 - `README.md`: format des données. `PROCEDURE.md`: procédure de la tâche du jeudi (session nuage non supervisée). Les lire avant de toucher à la collecte.
 
@@ -33,11 +34,11 @@ Répondre en français (Québec, tutoiement).
 
 ## Page (mobile d'abord)
 
-Lecture surtout sur téléphone: tableau étroit, 4 épiceries à la fois (6 sur bureau ≥ 1000 px, avec colonne latérale collante et fiche produit en panneau à droite). Filtre « ★ Recommandés » par défaut. Garder la page sans dépendances externes.
+Lecture surtout sur téléphone: tableau étroit, 4 épiceries à la fois (6 sur bureau ≥ 1000 px, avec colonne latérale collante et fiche produit en panneau à droite). Filtre « ★ Recommandés » par défaut. Catégories repliables (dépliées dans « Recommandés », repliées dans « Tous les spéciaux »; choix mémorisé). Garder la page sans dépendances externes.
 
 ## Source et réseau (sessions nuage)
 
-Source unique de la collecte: circulaires.com (pages-images complètes des circulaires; lues une à une): www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/, /provigo/, /marche-adonis/. Elle est autorisée dans l'environnement « epicerie » (Vincent l'a ajoutée le 12 déc. 2026). Les autres sources (circulaires.club, circulairecanada.com, etc.) sont abandonnées: ne pas les ajouter sans que Vincent le demande. Ne pas contourner un blocage (curl, miroirs, faux User-Agent): le dire.
+Source unique de la collecte: circulaires.com (pages-images complètes des circulaires; lues une à une): www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/, /provigo/. Adonis est sous circulaires.com/d/ (marche à suivre dans `PROCEDURE.md`). Elle est autorisée dans l'environnement « epicerie » (Vincent l'a ajoutée le 12 déc. 2026). Les autres sources (circulaires.club, circulairecanada.com, etc.) sont abandonnées: ne pas les ajouter sans que Vincent le demande. Ne pas contourner un blocage (curl, miroirs, faux User-Agent): le dire.
 
 ## Préférences de Vincent
 

@@ -1,6 +1,6 @@
 # Procédure hebdomadaire (tâche du jeudi, session non supervisée)
 
-Remplace les parties du skill `maxi-flyer-deals` qui dépendent de `db_get`/`db_write` (absents des sessions nuage) et de `SendUserMessage`. Le reste du skill (règles, critères de vrai deal, format du tableau 3 colonnes) s'applique.
+Remplace les parties du skill `maxi-flyer-deals` qui dépendent de `db_get`/`db_write` (absents des sessions nuage) et de `SendUserMessage`. Le reste du skill (règles, critères de vrai deal, format du tableau 3 colonnes) s'applique. En cas de contradiction, ce fichier a priorité sur le skill, notamment: Adonis se lit (images lisibles, marche à suivre ci-dessous) et les articles de ménage sont relevés.
 
 ## Historique
 - L'historique est le dossier `data/*.json` de ce dépôt (un fichier par semaine, nom = jeudi de début). Ne pas utiliser l'artefact ni `db_*`.
@@ -10,15 +10,21 @@ Remplace les parties du skill `maxi-flyer-deals` qui dépendent de `db_get`/`db_
 
 ## Source unique: circulaires.com
 - Seule source de la collecte (décision de Vincent, 12 déc. 2026): les circulaires complètes de circulaires.com, qui donnent tous les rabais. Ne plus consulter circulaires.club, circulairecanada.com, circulaire-en-ligne.ca, kimbino.ca, maxi.ca, flyers.iga.net ni les sites officiels.
-- Pages: www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/, /provigo/, /marche-adonis/ (version image: /<enseigne>/circulaire/).
+- Pages: www.circulaires.com/maxi/, /superc/, /metro/, /supermarche-iga/, /provigo/ (version image: /<enseigne>/circulaire/).
+- Adonis est à une AUTRE adresse (www.circulaires.com/marche-adonis/circulaire/ renvoie à l'accueil; c'est ce qui laissait Adonis vide jusqu'au 24 déc. 2026):
+  1. `curl -sL 'https://circulaires.com/d/flyers.do?ref=circulaires.com&n=q&sname=marche-adonis&region='`: lire les dates (« Du … au … ») et le numéro `dpage=NN` du lien. Vérifier que les dates sont celles de la semaine.
+  2. `curl -sL 'https://circulaires.com/d/?ref=circulaires.com&sname=marche-adonis&dpage=NN&region='`: liste les images `./marche-adonis/NN/ado-XX.jpg`.
+  3. Télécharger `https://circulaires.com/d/marche-adonis/NN/ado-XX.jpg` (1600 px de large, environ 3500 de haut: couper en deux avant de lire).
 - Les pages sont des images de circulaire, sans prix en texte: télécharger les pages d'image avec `curl -sL` (User-Agent par défaut) dans le scratchpad, les lire une à une (vision) et n'enregistrer que les prix et formats clairement lisibles. Ne jamais deviner un prix illisible.
 - Réseau: l'environnement « epicerie » autorise circulaires.com et www.circulaires.com (domaine des images compris). Ne pas contourner un blocage (403 du proxy, faux User-Agent, miroir): le dire dans le message final et dans le commentaire du JSON, et ne rien inventer.
 - Corroboration: une seule source, donc pas de note « une seule source », pas de « ? » et pas d'interdiction de 🔥 pour cette raison. Le commentaire du JSON dit seulement ce qui a été lu (enseignes, dates, pages manquantes ou illisibles). Les encadrés « peut-être prix courant » ou semblables sont notés tels quels.
-- Provigo n'a pas de circulaire dans la Capitale-Nationale: le dire et marquer les offres à valider. Adonis: une seule tentative, sinon vide.
+- Provigo n'a pas de circulaire dans la Capitale-Nationale: le dire et marquer les offres à valider.
 
 ## Collecte complète + drapeau « recommandé »
-- Relever TOUS les aliments en rabais de chaque circulaire consultée, pas seulement les bons deals (exclure seulement le non alimentaire: papier, ménage, soins, animaux). Même nom `p` d'une semaine à l'autre pour un même produit.
-- Ensuite, marquer `"rec": true` (au niveau du produit, pas de l'épicerie) sur ceux qui valent vraiment la peine: rabais d'environ 25 % ou plus par rapport au prix régulier, ou prix à l'unité exceptionnellement bas / plus bas de l'historique pour un aliment de base. Sans prix régulier (Metro, Provigo, Super C): `rec` pour les aliments de base à prix bas. Pas de `rec` pour plats préparés, boissons, collations sans vrai rabais.
+- Relever TOUS les aliments en rabais de chaque circulaire consultée, pas seulement les bons deals (depuis le 31 déc. 2026, relever aussi les articles de ménage et de la maison: papier, mouchoirs, essuie-tout, lessive, nettoyants, sacs, etc.; exclure seulement soins personnels, pharmacie et animaux).
+- `cat` = un des rayons suivants, écrit exactement ainsi: Fruits; Légumes; Viandes; Poissons et fruits de mer; Produits laitiers et œufs; Pâtes alimentaires et riz; Surgelés; Pains et boulangerie; Épicerie sèche; Collations et desserts; Boissons et café; Mets préparés et tofu; Articles de ménage et de la maison; Autres. Viandes et poissons nature surgelés restent dans leur rayon; « Surgelés » = fruits, légumes, desserts glacés, produits panés et repas congelés.
+- Même nom `p` d'une semaine à l'autre pour un même produit.
+- Ensuite, marquer `"rec": true` (au niveau du produit, pas de l'épicerie) sur ceux qui valent vraiment la peine: rabais d'environ 25 % ou plus par rapport au prix régulier, ou prix à l'unité exceptionnellement bas / plus bas de l'historique pour un aliment de base. Sans prix régulier (Metro, Provigo, Super C): `rec` pour les aliments de base à prix bas. Pas de `rec` pour articles de ménage, plats préparés, boissons, collations sans vrai rabais.
 - La page affiche par défaut seulement les `rec` (bouton « ★ Recommandés »); « Tous les spéciaux » montre le reste. Une semaine sans aucun `rec` s'affiche au complet.
 - Le message final (tableau 3 colonnes) ne contient que les `rec`; la ligne de couverture donne le total relevé par épicerie et le nombre de recommandés.
 

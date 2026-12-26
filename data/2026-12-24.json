@@ -1,7 +1,7 @@
 {
  "start": "2026-12-24",
  "end": "2026-12-30",
- "comment": "Source unique: circulaires.com (pages-images des circulaires, lues une à une), semaine du jeudi 24 au mercredi 30 déc. 2026. Spéciaux alimentaires relevés: Maxi 199, IGA 223, Metro 263, Super C 168, Provigo 114, Adonis 0. Maxi: pages 11 à 13 absentes du site. IGA: page 12 absente. Metro: pages 4, 8 et 14 absentes (détail des crevettes à l'unité manquant). Super C: pages 8 et 9 (« Cuisine des Caraïbes », « Cuisine du monde ») exclues, aucun magasin participant dans la région de Québec. Provigo: circulaire imprimée valide 4 jours seulement, du samedi 26 au mardi 29 déc. (sauf les « baisses de prix »); pas de circulaire propre à la Capitale-Nationale, offres à valider en magasin; aucun prix régulier imprimé. Adonis: aucune circulaire sur circulaires.com. Offres sans prix final (rabais en %, « à l'achat de 2 », points) non relevées. Mentions « baisse de prix », « toujours à bas prix » notées telles quelles. Offres groupées: le format est celui du produit principal, les autres sont en note. Prix au 100 g (comptoir, fromages) convertis en $/lb. Heures réduites le 24 déc., la plupart des magasins fermés le 25.",
+ "comment": "Source unique: circulaires.com (pages-images des circulaires, lues une à une), semaine du jeudi 24 au mercredi 30 déc. 2026. Spéciaux alimentaires relevés: Maxi 199, IGA 223, Metro 263, Super C 168, Provigo 114, Adonis 215 (ajoutés le 26 déc.). Maxi: pages 11 à 13 absentes du site. IGA: page 12 absente. Metro: pages 4, 8 et 14 absentes (détail des crevettes à l'unité manquant). Super C: pages 8 et 9 (« Cuisine des Caraïbes », « Cuisine du monde ») exclues, aucun magasin participant dans la région de Québec. Provigo: circulaire imprimée valide 4 jours seulement, du samedi 26 au mardi 29 déc. (sauf les « baisses de prix »); pas de circulaire propre à la Capitale-Nationale, offres à valider en magasin; aucun prix régulier imprimé. Adonis: page 9 absente du site; hors-d'œuvre Irrésistible à 20 % de rabais (sans prix) et paniers-cadeaux non relevés. Articles de ménage: relevés chez Adonis seulement cette semaine. Offres sans prix final (rabais en %, « à l'achat de 2 », points) non relevées. Mentions « baisse de prix », « toujours à bas prix » notées telles quelles. Offres groupées: le format est celui du produit principal, les autres sont en note. Prix au 100 g (comptoir, fromages) convertis en $/lb. Heures réduites le 24 déc., la plupart des magasins fermés le 25.",
  "items": [
   {
    "p": "Rôti de longe de porc désossé",
@@ -78,7 +78,13 @@
     "regular": 7.49,
     "note": "format écono; 10,96 $/kg"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 4.99,
+    "unit": "$/lb",
+    "regular": 7.99,
+    "note": "maigre, format économique, halal; 11,00 $/kg"
+   }
   },
   {
    "p": "Filet mignon de bœuf entier",
@@ -88,7 +94,13 @@
     "unit": "$/lb",
     "note": "Filet entier frais, emballage sous-vide; 32,80 $/kg"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 16.99,
+    "unit": "$/lb",
+    "regular": 26.99,
+    "note": "emballage sous vide; 37,46 $/kg"
+   }
   },
   {
    "p": "Rôti de côte de bœuf désossé (faux-filet)",
@@ -166,7 +178,13 @@
     "size": "375 g",
     "note": "Bacon PC 375 g; Certaines variétés; 26-29 déc. seulement"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 7.99,
+    "unit": "$",
+    "regular": 9.99,
+    "note": "Maple Leaf Natural"
+   }
   },
   {
    "p": "Jambon fumé toupie désossé Olymel 1 kg",
@@ -204,7 +222,13 @@
     "regular": 4.49,
     "note": "jeudi 24 déc. seulement; importés du Pérou; 4,37 $/kg"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 4.69,
+    "unit": "$/lb",
+    "regular": 5.99,
+    "note": "ou noirs; 10,34 $/kg"
+   }
   },
   {
    "p": "Mûres 170 g",
@@ -229,7 +253,12 @@
     "regular": 4.99,
     "size": "170 g"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 1.99,
+    "unit": "$",
+    "regular": 4.99
+   }
   },
   {
    "p": "Framboises 170 g",
@@ -246,7 +275,13 @@
     "size": "170 g",
     "note": "Mexique ou É.-U.; 26-29 déc. seulement"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.99,
+    "note": "ou cerises de terre 200 g; rég. de 4,99 $ à 6,99 $"
+   }
   },
   {
    "p": "Cerises",
@@ -279,7 +314,13 @@
     "regular": 6.99,
     "note": "« grosses cerises », jumbo; 8,31 $/kg"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 5.99,
+    "unit": "$/lb",
+    "regular": 9.99,
+    "note": "13,21 $/kg"
+   }
   },
   {
    "p": "Kiwis panier 2 lb",
@@ -297,7 +338,12 @@
     "size": "2 lb",
     "note": "prix gelé"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »"
+   }
   },
   {
    "p": "Fruits surgelés Below Zero 600 g",
@@ -413,7 +459,12 @@
     "regular": 3.99,
     "note": "Canada; rég. de 3,99 à 4,99 $/lb; 5,45 $/kg"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "note": "« bas prix tous les jours »; 6,59 $/kg"
+   }
   },
   {
    "p": "Légumes surgelés 750 g",
@@ -507,7 +558,14 @@
     "size": "900 ml",
     "note": "Bouillon Campbell's 900 ml; ou concentré 250 ml ou soupe Habitant prête-à-servir 796 ml; rég. de 2,19 à 3,99 $"
    },
-   "rec": true
+   "rec": true,
+   "adonis": {
+    "price": 2.5,
+    "unit": "$",
+    "regular": 2.99,
+    "size": "946 ml",
+    "note": "Mieux-être; 2 pour 5 $ ou 2,99 $ l'unité"
+   }
   },
   {
    "p": "Pâtes sans nom 900 g",
@@ -609,6 +667,12 @@
     "price": 1,
     "unit": "$",
     "note": "À l'unité, Mexique; même offre que la mangue rouge"
+   },
+   "adonis": {
+    "price": 1.25,
+    "unit": "$",
+    "regular": 1.99,
+    "note": "4 pour 5 $ ou 1,25 $ l'unité; ou fruits de la passion"
    }
   },
   {
@@ -630,6 +694,12 @@
     "unit": "$",
     "regular": 1.99,
     "note": "à l'unité"
+   },
+   "adonis": {
+    "price": 1.99,
+    "unit": "$",
+    "regular": 2.99,
+    "note": "gros fruit"
    }
   },
   {
@@ -830,6 +900,11 @@
     "regular": 4.99,
     "size": "10 lb",
     "note": "Pommes de terre Russet 10 lb; prix gelé; Québec"
+   },
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »; jaunes ou rouges, Québec"
    }
   },
   {
@@ -1152,6 +1227,12 @@
     "price": 3.99,
     "unit": "$",
     "note": "À l'unité, Costa Rica"
+   },
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.99,
+    "note": "gros fruit, entier ou décortiqué"
    }
   },
   {
@@ -1177,7 +1258,14 @@
     "unit": "$",
     "regular": 3.99,
     "note": "à l'unité, grosse, gr. 10"
-   }
+   },
+   "adonis": {
+    "price": 1.67,
+    "unit": "$",
+    "regular": 3.99,
+    "note": "3 pour 5 $ ou 1,67 $ l'unité; gros fruit"
+   },
+   "rec": true
   },
   {
    "p": "Trempette Marzetti",
@@ -1210,7 +1298,13 @@
     "unit": "$",
     "size": "227 g",
     "note": "Canada"
-   }
+   },
+   "adonis": {
+    "price": 1.99,
+    "unit": "$",
+    "regular": 2.99
+   },
+   "rec": true
   },
   {
    "p": "Oignons verts",
@@ -1925,6 +2019,13 @@
     "regular": 4.99,
     "size": "500 ml",
     "note": "prix pee-wee"
+   },
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 4.99,
+    "size": "500 ml",
+    "note": "ou cottage"
    }
   },
   {
@@ -2086,6 +2187,13 @@
     "unit": "$",
     "size": "650-750 g",
     "note": "Certaines variétés"
+   },
+   "adonis": {
+    "price": 6.47,
+    "unit": "$",
+    "regular": 7.69,
+    "size": "750 g",
+    "note": "rég. de 7,69 $ à 8,79 $"
    }
   },
   {
@@ -2275,6 +2383,11 @@
     "unit": "$",
     "regular": 4.79,
     "size": "350 ml"
+   },
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 4.89
    }
   },
   {
@@ -2304,6 +2417,11 @@
     "unit": "$",
     "size": "340 g",
     "note": "Certaines variétés; nouvelle baisse de prix"
+   },
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 4.49
    }
   },
   {
@@ -2848,6 +2966,12 @@
     "regular": 6.19,
     "size": "18 unités",
     "note": "blancs, calibre gros, Lovo ou Burnbrae; rég. 6,19 à 7,79 $"
+   },
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.99,
+    "note": "gros œufs blancs"
    }
   },
   {
@@ -3008,6 +3132,11 @@
     "unit": "$/lb",
     "regular": 4.49,
     "note": "prix membre Scène+; non-membre 3,99 $/lb; Espagne; 6,59 $/kg; rég. 9,90 $/kg"
+   },
+   "adonis": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "note": "« bas prix tous les jours »; 6,59 $/kg"
    }
   },
   {
@@ -4927,6 +5056,11 @@
     "regular": 7.99,
     "size": "312 g",
     "note": "roquette ou jeunes épinards"
+   },
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.99
    }
   },
   {
@@ -5197,6 +5331,13 @@
     "regular": 4.0,
     "size": "200-235 g",
     "note": "3 pour 8,97 $ ou 2,99 $ l'unité; + taxes; ou Baked 177 g, tubes Sunchips 106 g, Cheetos 102 g, Doritos 145 g; 100 points Moi à l'achat de 3"
+   },
+   "adonis": {
+    "price": 3.0,
+    "unit": "$",
+    "regular": 4.49,
+    "size": "177-235 g",
+    "note": "2 pour 6 $ ou 3,49 $ l'unité; taxable"
    }
   },
   {
@@ -5304,6 +5445,12 @@
     "unit": "$/lb",
     "regular": 6.99,
     "note": "Chili"
+   },
+   "adonis": {
+    "price": 4.99,
+    "unit": "$/lb",
+    "regular": 7.99,
+    "note": "11,00 $/kg"
    }
   },
   {
@@ -5334,6 +5481,12 @@
     "price": 2.5,
     "unit": "$",
     "note": "2 pour 5 $ ou 2,99 $ l'unité; prix rég. non indiqué"
+   },
+   "adonis": {
+    "price": 2.5,
+    "unit": "$",
+    "regular": 2.99,
+    "note": "ou chou frisé; 2 pour 5 $"
    }
   },
   {
@@ -5355,7 +5508,13 @@
     "regular": 6.99,
     "size": "3 un.",
     "note": "Andy Boy"
-   }
+   },
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 4.99
+   },
+   "rec": true
   },
   {
    "p": "Avocats (sac de 5)",
@@ -5376,6 +5535,13 @@
     "regular": 2.99,
     "size": "21 g",
     "note": "2 pour 5 $ ou 2,50 $ l'unité"
+   },
+   "adonis": {
+    "price": 2.5,
+    "unit": "$",
+    "regular": 2.99,
+    "size": "21 g",
+    "note": "2 pour 5 $"
    }
   },
   {
@@ -5406,6 +5572,11 @@
     "regular": 4.99,
     "size": "5 lb",
     "note": "baisse de prix; Québec"
+   },
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »; Québec"
    }
   },
   {
@@ -5417,6 +5588,12 @@
     "regular": 4.99,
     "size": "5 lb",
     "note": "baisse de prix; Québec"
+   },
+   "adonis": {
+    "price": 3.5,
+    "unit": "$",
+    "regular": 4.49,
+    "note": "2 pour 7 $; ou betteraves 5 lb ou panais 1 lb; rég. de 4,49 $ à 4,99 $; Québec"
    }
   },
   {
@@ -6930,6 +7107,12 @@
     "unit": "$",
     "regular": 9.79,
     "size": "725 g"
+   },
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 8.19,
+    "note": "rég. de 8,19 $ à 8,99 $"
    }
   },
   {
@@ -7076,6 +7259,13 @@
     "unit": "$",
     "regular": 14.99,
     "size": "300 g"
+   },
+   "adonis": {
+    "price": 11.99,
+    "unit": "$",
+    "regular": 14.99,
+    "size": "300 g",
+    "note": "taxable"
    }
   },
   {
@@ -7228,6 +7418,12 @@
     "unit": "$",
     "size": "400-600 g",
     "note": "3 pour 18 $; 9,29 $ l'unité; framboises 400 g, Mieux-être 400-600 g"
+   },
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "size": "400-600 g",
+    "note": "« bas prix tous les jours »"
    }
   },
   {
@@ -7567,6 +7763,12 @@
     "unit": "$",
     "size": "454 g",
     "note": "PC; même prix: margarine Becel 637-800 g; certaines variétés; 26-29 déc. seulement"
+   },
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 8.99,
+    "note": "Lactantia"
    }
   },
   {
@@ -7617,6 +7819,12 @@
     "unit": "$",
     "size": "414-450 ml",
     "note": "Même prix: barres Häagen-Dazs 3/4 un., yogourt glacé iÖGO 946 ml ou barres iÖGO 4/8 un.; certaines variétés; taxes applicables; 26-29 déc. seulement"
+   },
+   "adonis": {
+    "price": 4.94,
+    "unit": "$",
+    "regular": 5.79,
+    "note": "pots 414-450 ml ou barres; rég. de 5,79 $ à 6,99 $"
    }
   },
   {
@@ -7686,6 +7894,11 @@
     "unit": "$",
     "size": "3 lb",
     "note": "Délices du marché; Maroc ou Espagne; 26-29 déc. seulement"
+   },
+   "adonis": {
+    "price": 4.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »"
    }
   },
   {
@@ -8328,6 +8541,12 @@
     "regular": 16.99,
     "size": "550 g",
     "note": "jeudi à dimanche seulement; reste de la semaine 8,97 $; ou portions de poulet panées 600-700 g"
+   },
+   "adonis": {
+    "price": 15.99,
+    "unit": "$",
+    "regular": 18.99,
+    "size": "550 g"
    }
   },
   {
@@ -8709,6 +8928,12 @@
     "unit": "$/lb",
     "regular": 1.99,
     "note": "Brésil; 3,24 $/kg"
+   },
+   "adonis": {
+    "price": 1.79,
+    "unit": "$/lb",
+    "regular": 1.99,
+    "note": "3,95 $/kg"
    }
   },
   {
@@ -8749,6 +8974,11 @@
     "regular": 5.99,
     "size": "6 un.",
     "note": "Mexique"
+   },
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »"
    }
   },
   {
@@ -8871,6 +9101,12 @@
     "unit": "$/lb",
     "regular": 13.64,
     "note": "format écono, choix varié; 23,74 $/kg"
+   },
+   "adonis": {
+    "price": 9.99,
+    "unit": "$/lb",
+    "regular": 13.99,
+    "note": "nature ou au poivre; 22,02 $/kg"
    }
   },
   {
@@ -8881,7 +9117,14 @@
     "unit": "$/lb",
     "regular": 16.49,
     "note": "sans arêtes, format écono; 30,80 $/kg"
-   }
+   },
+   "adonis": {
+    "price": 9.99,
+    "unit": "$/lb",
+    "regular": 15.99,
+    "note": "22,02 $/kg"
+   },
+   "rec": true
   },
   {
    "p": "Saucisses Selection",
@@ -9208,6 +9451,12 @@
     "unit": "$",
     "regular": 5.69,
     "size": "20 un."
+   },
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 5.89,
+    "note": "20 sachets"
    }
   },
   {
@@ -9230,6 +9479,13 @@
     "regular": 3.99,
     "size": "475 g",
     "note": "seigle, levain ou campagne"
+   },
+   "adonis": {
+    "price": 5.0,
+    "unit": "$",
+    "regular": 5.49,
+    "size": "500 g",
+    "note": "2 pour 10 $; à l'unité 5,49 $ à 6,99 $"
    }
   },
   {
@@ -9581,6 +9837,1679 @@
     "regular": 4.99,
     "size": "488-610 g",
     "note": "tortillas 488-610 g ou pains 4-8 un.; 50 points Moi; rég. de 4,99 à 5,49 $"
+   }
+  },
+  {
+   "p": "Bleuets chopine",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 6.99,
+    "note": "gros format; poids non indiqué"
+   },
+   "rec": true
+  },
+  {
+   "p": "Rôti de côtes de bœuf (avec os)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 9.99,
+    "unit": "$/lb",
+    "regular": 19.49,
+    "note": "jeudi 24 décembre seulement; 22,02 $/kg"
+   }
+  },
+  {
+   "p": "Épaule d'agneau fraîche halal",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$/lb",
+    "regular": 12.99,
+    "note": "19,82 $/kg"
+   },
+   "rec": true
+  },
+  {
+   "p": "Fromage Rondelé Président 125 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 5.99
+   }
+  },
+  {
+   "p": "Crevettes blanches crues 31-40 Blue Tide 907 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 14.99,
+    "unit": "$",
+    "regular": 22.99,
+    "note": "surgelées; sac de 2 lb"
+   },
+   "rec": true
+  },
+  {
+   "p": "Fromage akawie Phoenicia ou Cedar",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 9.03,
+    "unit": "$/lb",
+    "regular": 12.66,
+    "note": "1,99 $/100 g"
+   }
+  },
+  {
+   "p": "Prosciutto ou mortadelle Marcangelo (comptoir)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 11.29,
+    "unit": "$/lb",
+    "regular": 17.19,
+    "note": "2,49 $/100 g; rég. 3,79 $ ou 5,49 $/100 g"
+   }
+  },
+  {
+   "p": "Fondue au fromage, raclette ou brie (Monsieur Gustav, Fromalp, Alexis de Portneuf)",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 8.77,
+    "unit": "$",
+    "regular": 11.99,
+    "size": "300-400 g",
+    "note": "rég. de 11,99 $ à 16,99 $"
+   }
+  },
+  {
+   "p": "Pistaches rôties et salées Cedar 454 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$",
+    "regular": 12.99,
+    "note": "taxable; affichées 11,99 $ à une autre page de la circulaire, à valider"
+   }
+  },
+  {
+   "p": "Fromage Cracker Barrel 400 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 5.97,
+    "unit": "$",
+    "regular": 9.29
+   },
+   "rec": true
+  },
+  {
+   "p": "Pâtes alimentaires Valdigrano 500 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 1.25,
+    "unit": "$",
+    "regular": 2.99,
+    "note": "4 pour 5 $ ou 1,49 $ l'unité"
+   },
+   "rec": true
+  },
+  {
+   "p": "Jus Oasis 1,5-1,6 L",
+   "cat": "Autres",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 5.99,
+    "note": "rég. de 5,99 $ à 6,99 $; consigne"
+   }
+  },
+  {
+   "p": "Baklavas assortis",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 14.99,
+    "unit": "$/lb",
+    "regular": 17.99,
+    "note": "33,04 $/kg"
+   }
+  },
+  {
+   "p": "Bière Corona, Stella Artois, Heineken ou Sapporo 12 × 330-355 ml",
+   "cat": "Autres",
+   "adonis": {
+    "price": 17.29,
+    "unit": "$",
+    "regular": 26.49,
+    "note": "à partir de; rég. de 26,49 $ à 28,99 $; taxable, consigne"
+   }
+  },
+  {
+   "p": "Viande à fondue chinoise surgelée Selection",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 7.99,
+    "note": "à partir de; rég. de 7,99 $ à 9,99 $"
+   }
+  },
+  {
+   "p": "Hummus Adonis ou trempette Fontaine Santé",
+   "cat": "Autres",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.79,
+    "size": "420-454 g",
+    "note": "rég. de 6,79 $ à 6,99 $"
+   }
+  },
+  {
+   "p": "Sfihas ou rouleaux viande et légumes (à l'unité)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 1.25,
+    "unit": "$",
+    "regular": 1.45,
+    "note": "6 pour 7,50 $ ou 1,45 $ l'unité"
+   }
+  },
+  {
+   "p": "Rouleaux de pâte filo farcis Elzymi 800 g (surgelés)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 5.49,
+    "unit": "$",
+    "regular": 7.99
+   }
+  },
+  {
+   "p": "Biscuits Lotus Biscoff 250 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.99
+   }
+  },
+  {
+   "p": "Labneh Içim 550 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 9.99
+   },
+   "rec": true
+  },
+  {
+   "p": "Cassoulet 840 g ou foie gras 90 g Maison Fayard",
+   "cat": "Autres",
+   "adonis": {
+    "price": 13.99,
+    "unit": "$",
+    "regular": 17.99,
+    "note": "rég. de 17,99 $ à 22,99 $"
+   }
+  },
+  {
+   "p": "Bûches de Noël (10-15 portions)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 36.99,
+    "unit": "$",
+    "regular": 37.99,
+    "note": "à partir de"
+   }
+  },
+  {
+   "p": "Petits fours assortis",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 14.99,
+    "unit": "$/lb",
+    "regular": 15.99,
+    "note": "33,04 $/kg"
+   }
+  },
+  {
+   "p": "Osmalieh",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$/lb",
+    "regular": 14.29,
+    "note": "pâtisserie; 28,63 $/kg"
+   }
+  },
+  {
+   "p": "Plateau de knafeh avec galettes et sirop 1 kg",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 29.99,
+    "unit": "$",
+    "regular": 33.99
+   }
+  },
+  {
+   "p": "Huile d'olive extra vierge d'Espagne Cedar 1 L",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 9.99,
+    "unit": "$",
+    "regular": 14.99
+   },
+   "rec": true
+  },
+  {
+   "p": "Huile de tournesol Cedar 3 L",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$",
+    "regular": 12.49
+   }
+  },
+  {
+   "p": "Café moulu Irrésistible 340 g",
+   "cat": "Autres",
+   "adonis": {
+    "price": 7.99,
+    "unit": "$",
+    "regular": 12.99
+   }
+  },
+  {
+   "p": "Coulis de tomate italienne Cedar 690 ml",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.0,
+    "unit": "$",
+    "regular": 2.99
+   },
+   "rec": true
+  },
+  {
+   "p": "Concombres marinés Cedar 1 L",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 4.99,
+    "unit": "$",
+    "regular": 7.49
+   }
+  },
+  {
+   "p": "Ketchup Heinz 1 L ou mayonnaise MAG 750-890 ml",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 5.79,
+    "unit": "$",
+    "size": "1 L",
+    "note": "rég. de 5,79 $ à 8,99 $ selon le produit"
+   }
+  },
+  {
+   "p": "Boissons gazeuses Coca-Cola 6 × 222 ml",
+   "cat": "Autres",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 6.49,
+    "note": "taxable, consigne"
+   }
+  },
+  {
+   "p": "Concombres libanais",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "note": "« bas prix tous les jours »; Québec; 6,59 $/kg"
+   }
+  },
+  {
+   "p": "Persil, menthe fraîche ou oignons verts",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 1.25,
+    "unit": "$",
+    "note": "« bas prix tous les jours »; 4 pour 5 $ ou 1,25 $ l'unité"
+   }
+  },
+  {
+   "p": "Aubergines",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 1.99,
+    "unit": "$/lb",
+    "note": "« bas prix tous les jours »; 4,39 $/kg"
+   }
+  },
+  {
+   "p": "Courgettes baladi",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 2.49,
+    "unit": "$/lb",
+    "note": "« bas prix tous les jours »; 5,49 $/kg"
+   }
+  },
+  {
+   "p": "Citrons (à l'unité)",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 0.5,
+    "unit": "$",
+    "note": "« bas prix tous les jours »; 10 pour 4,99 $"
+   }
+  },
+  {
+   "p": "Chou vert plat",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 1.49,
+    "unit": "$/lb",
+    "note": "« bas prix tous les jours »; Québec; 3,28 $/kg"
+   }
+  },
+  {
+   "p": "Dattes Medjool",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 7.99,
+    "unit": "$/lb",
+    "regular": 10.99,
+    "note": "jumbo; 17,61 $/kg; affichées 8,99 $/lb à une autre page; caisse de 11 lb à 79,99 $"
+   }
+  },
+  {
+   "p": "Oranges Cara Cara",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "regular": 4.99,
+    "note": "6,59 $/kg"
+   }
+  },
+  {
+   "p": "Prunes noires",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$/lb",
+    "regular": 4.99,
+    "note": "8,80 $/kg"
+   }
+  },
+  {
+   "p": "Châtaignes",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 9.99,
+    "unit": "$/lb",
+    "regular": 12.99,
+    "note": "jumbo; 22,02 $/kg"
+   }
+  },
+  {
+   "p": "Oranges sanguines ou mandarines Sumo",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 4.99,
+    "unit": "$/lb",
+    "regular": 6.99,
+    "note": "11,00 $/kg"
+   }
+  },
+  {
+   "p": "Limes (à l'unité)",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 0.5,
+    "unit": "$",
+    "regular": 0.89,
+    "note": "10 pour 4,99 $"
+   },
+   "rec": true
+  },
+  {
+   "p": "Abricots",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$/lb",
+    "regular": 8.99,
+    "note": "15,41 $/kg"
+   }
+  },
+  {
+   "p": "Poires Seckel ou Rocha",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$/lb",
+    "regular": 3.99,
+    "note": "6,59 $/kg"
+   }
+  },
+  {
+   "p": "Courgettes vertes",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 1.99,
+    "unit": "$/lb",
+    "regular": 3.99,
+    "note": "4,39 $/kg"
+   },
+   "rec": true
+  },
+  {
+   "p": "Fenouil (anis) ou épinards en botte",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 2.5,
+    "unit": "$",
+    "regular": 2.99,
+    "note": "2 pour 5 $; rég. de 2,99 $ à 3,99 $"
+   }
+  },
+  {
+   "p": "Haricots verts",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$/lb",
+    "regular": 6.99,
+    "note": "13,21 $/kg"
+   }
+  },
+  {
+   "p": "Poivrons verts",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$/lb",
+    "regular": 4.99,
+    "note": "8,80 $/kg"
+   }
+  },
+  {
+   "p": "Plateau de fruits et légumes 10-13 po",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 14.99,
+    "unit": "$",
+    "regular": 15.99,
+    "note": "à partir de; rég. de 15,99 $ à 27,99 $; taxable"
+   }
+  },
+  {
+   "p": "Contre-filet de bœuf halal (rôti ou bifteck)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 15.99,
+    "unit": "$/lb",
+    "regular": 23.99,
+    "note": "35,25 $/kg"
+   }
+  },
+  {
+   "p": "Kafta de bœuf",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$/lb",
+    "regular": 10.99,
+    "note": "19,82 $/kg; rég. de 10,99 $ à 11,99 $/lb"
+   }
+  },
+  {
+   "p": "Pilons de poulet",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 3.49,
+    "unit": "$/lb",
+    "regular": 5.49,
+    "note": "réguliers ou marinés; 7,69 $/kg"
+   }
+  },
+  {
+   "p": "Rôti de palette de veau de grain halal",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$/lb",
+    "regular": 14.99,
+    "note": "28,64 $/kg"
+   }
+  },
+  {
+   "p": "Trio bœuf, porc et veau haché maigre",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$/lb",
+    "regular": 10.99,
+    "note": "15,41 $/kg"
+   },
+   "rec": true
+  },
+  {
+   "p": "Côtelettes d'agneau marinées congelées",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$/lb",
+    "regular": 15.99,
+    "note": "28,64 $/kg"
+   }
+  },
+  {
+   "p": "Shawarma de bœuf ou de poulet (viande crue)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 7.99,
+    "unit": "$/lb",
+    "regular": 10.99,
+    "note": "à partir de; 17,61 $/kg"
+   }
+  },
+  {
+   "p": "Bifteck ou cubes de filet mignon marinés",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 23.99,
+    "unit": "$/lb",
+    "regular": 25.99,
+    "note": "rég. de 25,99 $ à 31,99 $/lb; 52,89 $/kg"
+   }
+  },
+  {
+   "p": "Jarret de porc osso buco frais",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$/lb",
+    "regular": 7.99,
+    "note": "13,21 $/kg"
+   }
+  },
+  {
+   "p": "Épaule d'agneau tranchée halal",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 11.99,
+    "unit": "$/lb",
+    "regular": 15.99,
+    "note": "26,43 $/kg"
+   }
+  },
+  {
+   "p": "Œil de ronde de bœuf",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 9.99,
+    "unit": "$/lb",
+    "regular": 13.99,
+    "note": "22,02 $/kg"
+   }
+  },
+  {
+   "p": "Pâté au poulet ou tourtière St-Hubert 715-800 g",
+   "cat": "Autres",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$",
+    "regular": 15.99
+   }
+  },
+  {
+   "p": "Jarret de porc braisé Plaisirs Gastronomiques 950 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 13.99,
+    "unit": "$",
+    "regular": 15.99
+   }
+  },
+  {
+   "p": "Pâtes fraîches Villa Ravioli 600-700 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 8.49,
+    "unit": "$",
+    "regular": 9.49
+   }
+  },
+  {
+   "p": "Jambon forêt-noire ou à l'ancienne Selection 675 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 9.99,
+    "unit": "$",
+    "regular": 13.99
+   }
+  },
+  {
+   "p": "Bâtonnets de mozzarella ou bouchées de poutine St-Hubert 510 g (surgelés)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 10.99,
+    "unit": "$",
+    "regular": 14.99
+   }
+  },
+  {
+   "p": "Poulet pané halal Zabiha 700-800 g (surgelé)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 13.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »"
+   }
+  },
+  {
+   "p": "Daurade royale fraîche",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$/lb",
+    "regular": 13.99,
+    "note": "19,82 $/kg"
+   },
+   "rec": true
+  },
+  {
+   "p": "Sardines fraîches",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 7.99,
+    "unit": "$/lb",
+    "regular": 8.99,
+    "note": "17,61 $/kg"
+   }
+  },
+  {
+   "p": "Filets de saumon frais marinés",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 10.99,
+    "unit": "$/lb",
+    "regular": 15.99,
+    "note": "24,23 $/kg"
+   }
+  },
+  {
+   "p": "Pétoncles 10-20 surgelés ou décongelés",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 34.99,
+    "unit": "$/lb",
+    "regular": 39.99,
+    "note": "77,14 $/kg"
+   }
+  },
+  {
+   "p": "Calmars nettoyés décongelés",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 13.99,
+    "unit": "$/lb",
+    "regular": 16.99,
+    "note": "30,84 $/kg"
+   }
+  },
+  {
+   "p": "Pieuvre surgelée ou décongelée",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$/lb",
+    "regular": 15.99,
+    "note": "28,64 $/kg"
+   }
+  },
+  {
+   "p": "Saumon fumé La Boucanerie 227 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 17.99,
+    "unit": "$",
+    "regular": 20.99
+   }
+  },
+  {
+   "p": "Demi-couronne de crevettes Irrésistible avec sauce 567 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 14.99,
+    "unit": "$",
+    "regular": 17.99
+   }
+  },
+  {
+   "p": "Fruits de mer mélangés Blue Tide 350 g (surgelés)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 7.99
+   }
+  },
+  {
+   "p": "Simili-crabe surgelé Blue Tide 1,13 kg",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »"
+   }
+  },
+  {
+   "p": "Mozzarellissima Saputo 1 kg",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 14.99,
+    "unit": "$",
+    "regular": 21.49
+   }
+  },
+  {
+   "p": "Yogourt nature Cedar 650 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 2.49,
+    "unit": "$",
+    "regular": 3.69
+   },
+   "rec": true
+  },
+  {
+   "p": "Fromage La Vache qui rit 400 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 10.59,
+    "note": "24 portions; 7,49 $ à une autre page de la circulaire, à valider"
+   }
+  },
+  {
+   "p": "Lait Lactantia sans lactose 2 L ou UltraPur 1,5 L",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.79,
+    "size": "2 L",
+    "note": "rég. de 6,79 $ à 6,99 $"
+   }
+  },
+  {
+   "p": "Fromage râpé P'tit Québec ou Black Diamond 907 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$",
+    "regular": 16.99
+   }
+  },
+  {
+   "p": "Crème Lactantia 5, 10 ou 15 % 473 ml",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 4.59,
+    "note": "rég. de 4,59 $ à 4,69 $"
+   }
+  },
+  {
+   "p": "Kombucha Rise 1 L",
+   "cat": "Autres",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 9.49,
+    "note": "consigne"
+   }
+  },
+  {
+   "p": "Lait au chocolat Beatrice 2 L",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.99,
+    "note": "rég. de 6,99 $ à 7,49 $; consigne"
+   }
+  },
+  {
+   "p": "Yogourt nature 10 % Olympic Krema 650 g",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 4.99,
+    "unit": "$",
+    "regular": 7.29
+   }
+  },
+  {
+   "p": "Rehausseur de café International Delight 946 ml",
+   "cat": "Autres",
+   "adonis": {
+    "price": 6.49,
+    "unit": "$",
+    "regular": 7.49
+   }
+  },
+  {
+   "p": "Bastourma halal (comptoir)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 24.0,
+    "unit": "$/lb",
+    "note": "5,29 $/100 g; « bas prix tous les jours »"
+   }
+  },
+  {
+   "p": "Viandes fumées Deli Class (comptoir)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 10.39,
+    "unit": "$/lb",
+    "regular": 15.83,
+    "note": "2,29 $/100 g"
+   }
+  },
+  {
+   "p": "Jambon rôti ou porchetta Mastro (comptoir)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 11.29,
+    "unit": "$/lb",
+    "regular": 18.1,
+    "note": "2,49 $/100 g"
+   }
+  },
+  {
+   "p": "Salami de Gênes Mastro (comptoir)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 13.56,
+    "unit": "$/lb",
+    "regular": 19.46,
+    "note": "2,99 $/100 g"
+   }
+  },
+  {
+   "p": "Poitrine de dinde Irrésistible Artisan (comptoir)",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 15.83,
+    "unit": "$/lb",
+    "regular": 21.73,
+    "note": "3,49 $/100 g"
+   }
+  },
+  {
+   "p": "Viandes froides Marcangelo 85 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 7.99
+   }
+  },
+  {
+   "p": "Jambon Première Moisson ou salametti Fantino & Mondello 175 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 8.49,
+    "note": "rég. de 8,49 $ à 9,29 $"
+   }
+  },
+  {
+   "p": "Fromage Oka, Saint-Paulin, brie ou raclette (comptoir)",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 13.56,
+    "unit": "$/lb",
+    "regular": 22.63,
+    "note": "2,99 $/100 g; rég. 4,99 $ ou 5,69 $/100 g"
+   }
+  },
+  {
+   "p": "Tzatziki libanais Phoenicia (comptoir)",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 5.85,
+    "unit": "$/lb",
+    "regular": 6.76,
+    "note": "1,29 $/100 g"
+   }
+  },
+  {
+   "p": "Fromage feta bulgare double crème",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 9.03,
+    "unit": "$/lb",
+    "regular": 11.75,
+    "note": "1,99 $/100 g"
+   }
+  },
+  {
+   "p": "Fromage kashkaval Balkan ou emmental Alpine",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 11.29,
+    "unit": "$/lb",
+    "regular": 15.83,
+    "note": "2,49 $/100 g"
+   }
+  },
+  {
+   "p": "Fromage tressé Phoenicia",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 13.56,
+    "unit": "$/lb",
+    "regular": 18.55,
+    "note": "2,99 $/100 g"
+   }
+  },
+  {
+   "p": "Bocconcini, ricotta ou mozzarella fresca Saputo",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 4.99,
+    "unit": "$",
+    "regular": 6.99,
+    "size": "190-400 g",
+    "note": "rég. de 6,99 $ à 8,49 $"
+   }
+  },
+  {
+   "p": "Fromage Alexis de Portneuf ou havarti Castello",
+   "cat": "Produits laitiers et œufs",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 8.29,
+    "size": "150-200 g",
+    "note": "rég. de 8,29 $ à 8,79 $"
+   }
+  },
+  {
+   "p": "Gâteau en morceaux",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 4.0,
+    "unit": "$",
+    "regular": 4.99,
+    "note": "6 pour 24 $ ou 4,99 $ l'unité"
+   }
+  },
+  {
+   "p": "Pain markouk Tayeb 215 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.79
+   }
+  },
+  {
+   "p": "Baguette parisienne 468 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 3.99
+   }
+  },
+  {
+   "p": "Croissants au fromage ou au thym Adonis (4)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 7.99,
+    "note": "rég. de 7,99 $ à 8,99 $"
+   }
+  },
+  {
+   "p": "Bagels au sésame Henri Bourassa (6)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.79
+   }
+  },
+  {
+   "p": "Gâteaux Kuchenmeister 400 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 4.99,
+    "unit": "$",
+    "regular": 7.99
+   }
+  },
+  {
+   "p": "Plateau de 4 trempettes 400 g",
+   "cat": "Autres",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.49,
+    "note": "hummus, mouhammara, baba ghanouj et tzatziki"
+   }
+  },
+  {
+   "p": "Salade fattouche ou goberge",
+   "cat": "Autres",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$/lb",
+    "regular": 9.48,
+    "note": "taxable; 19,82 $/kg"
+   }
+  },
+  {
+   "p": "Sandwich shawarma poulet ou bœuf",
+   "cat": "Autres",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 8.49,
+    "note": "taxable"
+   }
+  },
+  {
+   "p": "Falafels (12)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 6.0,
+    "unit": "$",
+    "regular": 9.99,
+    "note": "taxable"
+   }
+  },
+  {
+   "p": "Paëlla ou fajitas au poulet (mets cuisinés)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$/lb",
+    "regular": 9.99,
+    "note": "taxable; rég. 9,99 $ ou 10,49 $/lb"
+   }
+  },
+  {
+   "p": "Bretzels Snack Factory 200 g ou hummus poivrons rouges Adonis 250 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.79,
+    "note": "rég. de 4,79 $ à 5,49 $; taxable"
+   }
+  },
+  {
+   "p": "Spanakopita Adonis (1 un.)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 3.99,
+    "note": "taxable"
+   }
+  },
+  {
+   "p": "Tahini Cedar 907 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$",
+    "regular": 10.99
+   }
+  },
+  {
+   "p": "Feuilles de vigne Cedar 1 L",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 4.49,
+    "unit": "$",
+    "regular": 5.99
+   }
+  },
+  {
+   "p": "Pois chiches secs Cedar 907 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.5,
+    "unit": "$",
+    "regular": 3.49,
+    "note": "2 pour 5 $ ou 2,99 $ l'unité"
+   },
+   "rec": true
+  },
+  {
+   "p": "Haricots secs Cedar 907 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 5.49,
+    "note": "rég. de 5,49 $ à 5,99 $"
+   },
+   "rec": true
+  },
+  {
+   "p": "Cœurs de palmier ou d'artichaut Cedar 398 ml",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 3.99,
+    "note": "rég. de 3,99 $ à 4,19 $"
+   }
+  },
+  {
+   "p": "Légumes en conserve Del Monte 398 ml",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 3.49
+   }
+  },
+  {
+   "p": "Thon Cedar 170 g",
+   "cat": "Protéines",
+   "adonis": {
+    "price": 1.67,
+    "unit": "$",
+    "regular": 2.29,
+    "note": "3 pour 5 $ ou 1,99 $ l'unité"
+   }
+  },
+  {
+   "p": "Ananas en conserve Cedar 540 ml",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.0,
+    "unit": "$",
+    "regular": 2.99,
+    "note": "2 pour 4 $ ou 2,49 $ l'unité; ou assaisonnement Maggi 200 g; rég. de 2,99 $ à 3,99 $"
+   }
+  },
+  {
+   "p": "Riz basmati Phoenicia 777 10 lb",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 18.49,
+    "unit": "$",
+    "regular": 19.99
+   }
+  },
+  {
+   "p": "Nouilles instantanées Indomie 5 × 75-80 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.99,
+    "unit": "$",
+    "regular": 4.99
+   }
+  },
+  {
+   "p": "Mouchoirs Scotties (6 boîtes de 126)",
+   "cat": "Articles de ménage et de la maison",
+   "adonis": {
+    "price": 9.99,
+    "unit": "$",
+    "note": "« tous les jours »; taxable"
+   }
+  },
+  {
+   "p": "Lave-vitre Selection 3,78 L",
+   "cat": "Articles de ménage et de la maison",
+   "adonis": {
+    "price": 4.49,
+    "unit": "$",
+    "regular": 6.79,
+    "note": "4 saisons, -40 °C; taxable"
+   }
+  },
+  {
+   "p": "Levure instantanée Pakmaya 454 g ou eau de fleur d'oranger Cedar 500 ml",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 4.99,
+    "unit": "$",
+    "regular": 5.99
+   }
+  },
+  {
+   "p": "Olives Cedar 250 ml ou chapelure Selection 425 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.0,
+    "unit": "$",
+    "regular": 2.99,
+    "size": "250 ml",
+    "note": "2 pour 4 $ ou 2,49 $ l'unité"
+   }
+  },
+  {
+   "p": "Café Santo Domingo ou Caf-Lib 150-250 g",
+   "cat": "Autres",
+   "adonis": {
+    "price": 7.49,
+    "unit": "$",
+    "regular": 8.99,
+    "note": "rég. de 8,99 $ à 9,99 $"
+   }
+  },
+  {
+   "p": "Beurre d'arachide Kraft ou confiture Cedar",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 5.49,
+    "unit": "$",
+    "regular": 6.49,
+    "note": "375 g ou 750 g; rég. de 6,49 $ à 8,49 $"
+   }
+  },
+  {
+   "p": "Céréales granola La Fourmi 283 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 4.49,
+    "unit": "$",
+    "regular": 5.99
+   }
+  },
+  {
+   "p": "Flocons d'avoine Dan-D-Pak 1 kg",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.59
+   }
+  },
+  {
+   "p": "Biscuits Ülker Halley 300 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 5.49
+   },
+   "rec": true
+  },
+  {
+   "p": "Biscuits Dare Traditions 525-575 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 4.49,
+    "unit": "$",
+    "regular": 6.29
+   },
+   "rec": true
+  },
+  {
+   "p": "Croustilles Miss Vickie's ou Tostitos 190-295 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.99,
+    "note": "rég. de 4,99 $ à 5,49 $; taxable"
+   }
+  },
+  {
+   "p": "Boissons gazeuses Pepsi 12 × 355 ml",
+   "cat": "Autres",
+   "adonis": {
+    "price": 8.49,
+    "unit": "$",
+    "regular": 9.99,
+    "note": "taxable, consigne"
+   }
+  },
+  {
+   "p": "Boissons Fever-Tree 4 × 200 ml ou eau pétillante Maison Perrier 8 × 330 ml",
+   "cat": "Autres",
+   "adonis": {
+    "price": 7.99,
+    "unit": "$",
+    "regular": 9.79,
+    "note": "rég. de 9,79 $ à 9,99 $; consigne"
+   }
+  },
+  {
+   "p": "Jus Oasis 960 ml",
+   "cat": "Autres",
+   "adonis": {
+    "price": 2.0,
+    "unit": "$",
+    "regular": 2.49,
+    "note": "2 pour 4 $ ou 2,49 $ l'unité; taxable"
+   }
+  },
+  {
+   "p": "Eau de source Selection 4 L",
+   "cat": "Autres",
+   "adonis": {
+    "price": 1.99,
+    "unit": "$",
+    "note": "« bas prix tous les jours »; consigne"
+   }
+  },
+  {
+   "p": "Crème glacée Irrésistible 1,5 L",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.49,
+    "note": "rég. de 6,49 $ à 6,99 $"
+   }
+  },
+  {
+   "p": "Pizza halal Al Safa 580 g (surgelée)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 6.99,
+    "unit": "$",
+    "regular": 7.99
+   }
+  },
+  {
+   "p": "Frites Cavendish 540-750 g (surgelées)",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.99
+   }
+  },
+  {
+   "p": "Pâte feuilletée Tenderflake 300-397 g (surgelée)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 3.99,
+    "unit": "$",
+    "regular": 4.99
+   }
+  },
+  {
+   "p": "Mouloukhia Montana ou Cedar 375-400 g (surgelée)",
+   "cat": "Légumes et fruits",
+   "adonis": {
+    "price": 1.67,
+    "unit": "$",
+    "regular": 2.49,
+    "note": "3 pour 5 $ ou 1,99 $ l'unité"
+   }
+  },
+  {
+   "p": "Olives noires marocaines (vrac)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 6.76,
+    "unit": "$/lb",
+    "regular": 7.67,
+    "note": "1,49 $/100 g"
+   }
+  },
+  {
+   "p": "Olives mixtes épicées (vrac)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 10.39,
+    "unit": "$/lb",
+    "regular": 11.29,
+    "note": "2,29 $/100 g"
+   }
+  },
+  {
+   "p": "Olives vertes farcies (vrac)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 8.57,
+    "unit": "$/lb",
+    "regular": 9.03,
+    "note": "1,89 $/100 g"
+   }
+  },
+  {
+   "p": "Mélange 7 épices moulues (vrac)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 16.74,
+    "unit": "$/lb",
+    "regular": 17.19,
+    "note": "3,69 $/100 g"
+   }
+  },
+  {
+   "p": "Sumac (vrac)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 10.39,
+    "unit": "$/lb",
+    "regular": 11.29,
+    "note": "2,29 $/100 g"
+   }
+  },
+  {
+   "p": "Menthe sèche (vrac)",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 8.57,
+    "unit": "$/lb",
+    "regular": 9.03,
+    "note": "1,89 $/100 g"
+   }
+  },
+  {
+   "p": "Salade olives et feta (vrac)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 10.39,
+    "unit": "$/lb",
+    "regular": 11.29,
+    "note": "2,29 $/100 g"
+   }
+  },
+  {
+   "p": "Café oriental (vrac)",
+   "cat": "Autres",
+   "adonis": {
+    "price": 17.64,
+    "unit": "$/lb",
+    "regular": 18.1,
+    "note": "3,89 $/100 g"
+   }
+  },
+  {
+   "p": "Halva (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 6.76,
+    "unit": "$/lb",
+    "regular": 7.67,
+    "note": "1,49 $/100 g"
+   }
+  },
+  {
+   "p": "Pistaches crues de Californie Cedar (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 37.6,
+    "unit": "$/lb",
+    "regular": 38.51,
+    "note": "8,29 $/100 g"
+   }
+  },
+  {
+   "p": "Noix de Grenoble (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 10.39,
+    "unit": "$/lb",
+    "regular": 11.29,
+    "note": "2,29 $/100 g"
+   }
+  },
+  {
+   "p": "Mélange de noix oriental salé (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 10.39,
+    "unit": "$/lb",
+    "regular": 11.29,
+    "note": "2,29 $/100 g"
+   }
+  },
+  {
+   "p": "Arachides rouges sucrées (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 6.3,
+    "unit": "$/lb",
+    "note": "1,39 $/100 g; rég. imprimé 12,90 $/kg, plus bas que le prix annoncé"
+   }
+  },
+  {
+   "p": "Canneberges séchées (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 7.67,
+    "unit": "$/lb",
+    "regular": 8.12,
+    "note": "1,69 $/100 g"
+   }
+  },
+  {
+   "p": "Raisins secs Sultana (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 4.49,
+    "unit": "$/lb",
+    "regular": 4.94,
+    "note": "0,99 $/100 g"
+   }
+  },
+  {
+   "p": "Abricots secs (vrac)",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 13.56,
+    "unit": "$/lb",
+    "regular": 14.02,
+    "note": "2,99 $/100 g"
+   }
+  },
+  {
+   "p": "Noix de Grenoble Cedar 454 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$",
+    "regular": 9.99
+   }
+  },
+  {
+   "p": "Amandes crues Cedar 454 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$",
+    "regular": 9.99
+   }
+  },
+  {
+   "p": "Amandes effilées Cedar 125 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 3.49,
+    "unit": "$",
+    "regular": 3.99
+   }
+  },
+  {
+   "p": "Flocons de noix de coco Cedar 125 g",
+   "cat": "Épicerie sèche",
+   "adonis": {
+    "price": 2.79,
+    "unit": "$",
+    "regular": 2.99
+   }
+  },
+  {
+   "p": "Pruneaux dénoyautés Cedar 400 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 5.99,
+    "unit": "$",
+    "regular": 6.99
+   }
+  },
+  {
+   "p": "Noix de pin Cedar 150 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 10.99,
+    "unit": "$",
+    "regular": 11.99
+   }
+  },
+  {
+   "p": "Panettone aux fruits confits Gran Delizia 750 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 8.99,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Pandoro crème citron ou tiramisu Balocco 800 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 18.99,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Panettone levain naturel Buon Natale 750 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Panettone pistaches ou caramel-chocolat Aurora 908 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 16.99,
+    "unit": "$"
+   }
+  },
+  {
+   "p": "Panettone levain naturel Dolce Delizia 700 g",
+   "cat": "Collations et desserts",
+   "adonis": {
+    "price": 12.99,
+    "unit": "$"
    }
   }
  ]
