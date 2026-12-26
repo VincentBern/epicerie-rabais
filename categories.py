@@ -16,9 +16,20 @@ EPICERIE, DESSERTS = "Épicerie sèche", "Collations et desserts"
 BOISSONS, PRETS = "Boissons et café", "Mets préparés et tofu"
 MAISON, AUTRES = "Articles de ménage et de la maison", "Autres"
 
+# Les constantes ci-dessus sont les familles fines utilisées par les règles; la page affiche
+# les rayons regroupés ci-dessous.
+PROTEINES, FRUITS_LEG = "Viandes et tofu", "Fruits et légumes"
+FECULENTS, GARDE_MANGER = "Pains, pâtes et riz", "Garde-manger"
+PRET_A_MANGER, BOISSON, FOYER = "Surgelés et prêt-à-manger", "Boissons", "Maison et bébé"
+
 # Ordre d'affichage
-CATEGORIES = [FRUITS, LEGUMES, VIANDES, POISSONS, LAITIERS, PATES, SURGELES, PAIN,
-              EPICERIE, DESSERTS, BOISSONS, PRETS, MAISON, AUTRES]
+CATEGORIES = [FRUITS_LEG, PROTEINES, POISSONS, LAITIERS, FECULENTS, GARDE_MANGER,
+              PRET_A_MANGER, DESSERTS, BOISSON, FOYER]
+_FAMILLES = [FRUITS, LEGUMES, VIANDES, POISSONS, LAITIERS, PATES, SURGELES, PAIN,
+             EPICERIE, DESSERTS, BOISSONS, PRETS, MAISON, AUTRES]
+_REGROUPE = {FRUITS: FRUITS_LEG, LEGUMES: FRUITS_LEG, VIANDES: PROTEINES, PATES: FECULENTS, PAIN: FECULENTS,
+             EPICERIE: GARDE_MANGER, SURGELES: PRET_A_MANGER, PRETS: PRET_A_MANGER, BOISSONS: BOISSON,
+             MAISON: FOYER, AUTRES: GARDE_MANGER}
 
 
 def _rx(words):
@@ -35,7 +46,7 @@ _LEGUME = _rx(r"ail|anis|artichauts?|asperges?|aubergines?|betteraves?|brocolis?
               r"|romaine|roquette|rutabagas?|salades?|tomates?|verdures?|kale|crudites|jicama|bok choy")
 _POISSON = _rx(r"poissons?|saumons?|thons?|truites?|tilapias?|morues?|aiglefins?|sole|pangasius|basa|fletan|turbot|goberge|sardines?|maquereaux?"
                r"|harengs?|dore|daurade|pompano|vivaneau|crevettes?|petoncles?|homards?|crabes?|surimi|simili-crabe|langoustines?|moules|palourdes?"
-               r"|huitres?|calmars?|pieuvre|fruits de mer|anchois|crustaces|bar (?!d'olives)|mahi-mahi|espadon|escargots?|caviar|sushi a la maison")
+               r"|huitres?|calmars?|pieuvre|fruits de mer|anchois|crustaces|bar(?! d'olives)|mahi-mahi|espadon|escargots?|caviar|sushi a la maison")
 _VIANDE = _rx(r"boeuf|porc|poulets?|dindes?|dindons?|dindonneau|veau|agneau|canards?|lapins?|bison|cerf|caille|viandes?|jambons?|bacon"
               r"|saucisses?|saucissons?|salamis?|salametti|charcuteries?|pepperoni|prosciutto|mortadelles?|mortadella|bologne|cretons|pastrami|smoked meat"
               r"|capicollo|chorizo|pancetta|bastourma|kafta|shawarma|bifteck|biftecks|steaks?|cotelettes?|roti|cotes?|filet mignon|contre-filet|surlonge"
@@ -79,6 +90,7 @@ _TRANSFORME = _rx(r"panee?s?|pane|croustillants?|croquettes|pepites de poulet|la
 # Mots qui décident peu importe leur place et l'ancienne catégorie
 _ABSOLUS = [
     (_rx(r"vege|a base de plantes?(?! silk)|protein(?:es)? a base de plantes"), PRETS, ("Protéines",)),
+    (_rx(r"cordon bleu|chili chunky|bouchees de taco|salade de pates kraft|salade de thon rio mare"), EPICERIE, None),
     (_rx(r"pogo|corn dogs|bagel bites"), SURGELES, None),
     (_rx(r"(?:fruits?|legumes?|ananas|tomates?|pommes de terre|haricots|sauce)[a-z' ]* en conserve"), EPICERIE, None),
     (_rx(r"flocons de goberge|pepites de saumon|queues? de langouste|coquilles du pecheur"), POISSONS, None),
@@ -119,9 +131,25 @@ def _premier(t, permis):
     return best[1] if best else None
 
 
+# Protéines végétales (avec les viandes) et produits pour bébé (avec la maison)
+_VEGETAL = _rx(r"tofu|tempeh|vege|beyond meat|yves|gusta|a base de plantes?|simili-poulet")
+_BEBE = _rx(r"bebes?|nourrissons?|couches|preparation pour")
+
+
 def classify(p, cat, plain):
-    """Rayon d'affichage d'un produit; `plain` = normalisation (minuscules, sans accents) de build_page."""
-    if cat in CATEGORIES and cat not in (LAITIERS, EPICERIE, DESSERTS, AUTRES):
+    """Rayon affiché d'un produit; `plain` = normalisation (minuscules, sans accents) de build_page."""
+    if cat in CATEGORIES and cat not in (LAITIERS, DESSERTS):
+        return cat
+    fin = _famille(p, cat, plain)
+    if fin == PRETS and _VEGETAL.search(plain(p)):
+        return PROTEINES
+    if fin == AUTRES and _BEBE.search(plain(p)):
+        return FOYER
+    return _REGROUPE.get(fin, fin)
+
+
+def _famille(p, cat, plain):
+    if cat in _FAMILLES and cat not in (LAITIERS, EPICERIE, DESSERTS, AUTRES):
         return cat
     t = plain(p)
     permis, defaut = _ANCIEN.get(cat, (None, AUTRES))
